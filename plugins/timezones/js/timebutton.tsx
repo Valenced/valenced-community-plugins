@@ -8,7 +8,7 @@ import type { JsonStorage } from '@valenced/json-storage'
 import type { ReactNode } from 'react'
 import type { Settings } from './index'
 
-interface BannerButtonProps {
+interface TimeButtonProps {
 	userId: string
 	jsonStorage: JsonStorage<Settings>
 	original: () => ReactNode
@@ -30,11 +30,11 @@ const useButtonStyles = proxify(() =>
 	}),
 )
 
-export default function BannerButton({
+export default function TimeButton({
 	userId,
 	jsonStorage,
 	original,
-}: BannerButtonProps) {
+}: TimeButtonProps) {
 	const styles = useButtonStyles()
 
 	const twentyFourHourFormat = jsonStorage.use()?.twentyFourHourFormat ?? true

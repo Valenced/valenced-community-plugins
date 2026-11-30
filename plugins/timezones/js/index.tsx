@@ -2,7 +2,7 @@ import { getModules } from '@valenced/modules/finders'
 import { withName } from '@valenced/modules/finders/filters'
 import { insteadJSX } from '@valenced/react/jsx-runtime'
 import { api, initStorage } from './auth'
-import BannerButton from './bannerbutton'
+import TimeButton from './timebutton'
 import SettingsComponent from './settings'
 import { registerTimezoneListRoute } from './timezonelist'
 
@@ -37,7 +37,7 @@ export default plugin<{ jsonStorage: Settings }>({
 				cleanup(
 					insteadJSX(Banner, ([type, props, key], jsx) =>
 						jsx(
-							BannerButton,
+							TimeButton,
 							{
 								userId: props?.user?.id,
 								original: () => jsx(type, props, key),
