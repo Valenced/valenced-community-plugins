@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "hirotakammi.tsundere",
+  "name": "Tsundere Mode",
+  "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
+  "author": "dxckie, hirotakammi-dotcom",
+  "version": "1.1.1",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
