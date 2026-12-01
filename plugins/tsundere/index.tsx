@@ -5,10 +5,6 @@ import type { TsundereOptions } from './tsundereify'
 import { DEFAULT_OPTIONS, tsundereify } from './tsundereify'
 import SettingsComponent from './settings'
 
-interface Settings extends TsundereOptions {
-  enabled: boolean
-}
-
 interface Message {
   content?: string
 }
@@ -24,13 +20,13 @@ interface MessageActions {
 
 const rewrittenMessages = new WeakSet<object>()
 
-export default plugin<{ jsonStorage: Settings }>({
+export default plugin<{ jsonStorage: TsundereOptions }>({
   jsonStorage: {
     load: true,
-    default: { enabled: false, ...DEFAULT_OPTIONS },
+    default: DEFAULT_OPTIONS,
   },
 
-  start({ cleanup, jsonStorage, logger }) {
+  start({ cleanup }) {
     cleanup(
       getModules(withProps<MessageActions>('sendMessage'), module => {
         cleanup(
@@ -39,17 +35,15 @@ export default plugin<{ jsonStorage: Settings }>({
             const content = message?.content
 
             if (
-              !jsonStorage.cache?.enabled ||
               typeof content !== 'string' ||
               content.startsWith('/') ||
-              rewrittenMessages.has(message as object)
+              (message !== undefined && rewrittenMessages.has(message))
             ) {
               return original(...args)
             }
 
-            const { enabled: _enabled, ...options } = jsonStorage.cache
-            const transformed = tsundereify(content, Math.random, options)
-            if (transformed !== content) {
+            const transformed = tsundereify(content, Math.random, jsonStorage.cache ?? DEFAULT_OPTIONS)
+            if (transformed !== content && message) {
               const rewritten = { ...message, content: transformed }
               rewrittenMessages.add(rewritten)
               args[1] = rewritten
@@ -60,8 +54,6 @@ export default plugin<{ jsonStorage: Settings }>({
         )
       }),
     )
-
-    logger.log('Tsundere Mode loaded. Configure it in plugin settings.')
   },
 
   SettingsComponent,
