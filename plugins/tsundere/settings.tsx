@@ -1,17 +1,12 @@
 import Page from '@valenced/components/Page'
-import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { Design } from '@valenced/discord/design'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
 import { DEFAULT_OPTIONS } from './tsundereify'
 import type { TsundereOptions } from './tsundereify'
 
-interface Settings extends TsundereOptions {
-  enabled: boolean
-}
-
 type SettingComponentProps = ComponentProps<
-  PluginSettingsComponent<{ jsonStorage: Settings }>
+  PluginSettingsComponent<{ jsonStorage: TsundereOptions }>
 >
 
 const { Stack, TableRowGroup, TableSwitchRow } = Design
@@ -19,22 +14,13 @@ const { Stack, TableRowGroup, TableSwitchRow } = Design
 export default function SettingsComponent({
   api: { jsonStorage: storage },
 }: SettingComponentProps) {
-  const settings = { enabled: false, ...DEFAULT_OPTIONS, ...storage.use() }
-  const toggle = (key: keyof TsundereOptions | 'enabled') => (value: boolean) =>
+  const settings = { ...DEFAULT_OPTIONS, ...storage.use() }
+  const toggle = (key: keyof TsundereOptions) => (value: boolean) =>
     storage.set({ ...settings, [key]: value })
 
   return (
     <Page>
       <Stack spacing={24}>
-        <TableRowGroup title="General">
-          <TableSwitchRow
-            icon={<TableRowAssetIcon name="HeartIcon" />}
-            label="Tsundere Mode"
-            subLabel="Rewrite your outgoing messages in a playful tsundere style."
-            value={settings.enabled}
-            onValueChange={toggle('enabled')}
-          />
-        </TableRowGroup>
         <TableRowGroup title="Style">
           <TableSwitchRow
             label="Stuttering"
