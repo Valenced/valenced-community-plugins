@@ -26,7 +26,7 @@ export default plugin<{ jsonStorage: TsundereOptions }>({
     default: DEFAULT_OPTIONS,
   },
 
-  start({ cleanup }) {
+  start({ cleanup, jsonStorage }) {
     cleanup(
       getModules(withProps<MessageActions>('sendMessage'), module => {
         cleanup(
