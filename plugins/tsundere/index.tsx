@@ -42,7 +42,8 @@ export default plugin<{ jsonStorage: TsundereOptions }>({
               return original(...args)
             }
 
-            const transformed = tsundereify(content, Math.random, jsonStorage.cache ?? DEFAULT_OPTIONS)
+            const options = jsonStorage.cache ?? DEFAULT_OPTIONS
+            const transformed = tsundereify(content, Math.random, options)
             if (transformed !== content && message) {
               const rewritten = { ...message, content: transformed }
               rewrittenMessages.add(rewritten)
