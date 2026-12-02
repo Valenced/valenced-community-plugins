@@ -3,7 +3,7 @@ import { Design } from '@valenced/discord/design'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
 import { DEFAULT_OPTIONS } from './tsundereify'
-import type { TsundereOptions } from './tsundereify'
+import type { TsundereOptions } from './types'
 
 type SettingComponentProps = ComponentProps<
   PluginSettingsComponent<{ jsonStorage: TsundereOptions }>
