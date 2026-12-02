@@ -1,15 +1,16 @@
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { instead } from '@valenced/patcher'
-import type { TsundereOptions } from './tsundereify'
+import type { TsundereOptions } from './types'
 import { DEFAULT_OPTIONS, tsundereify } from './tsundereify'
 import SettingsComponent from './settings'
 
 interface Message {
-  content?: string
+  content: string
 }
 
 interface MessageActions {
+  // Discord's action has no declared return type; preserve it as unknown.
   sendMessage: (
     channelId: string,
     message: Message,
@@ -31,13 +32,12 @@ export default plugin<{ jsonStorage: TsundereOptions }>({
       getModules(withProps<MessageActions>('sendMessage'), module => {
         cleanup(
           instead(module, 'sendMessage', (args, original) => {
-            const message = args[1] as Message | undefined
-            const content = message?.content
+            const message = args[1] as Message
+            const content = message.content
 
             if (
-              typeof content !== 'string' ||
-              content.startsWith('/') ||
-              (message !== undefined && rewrittenMessages.has(message))
+              content.trimStart().startsWith('/') ||
+              rewrittenMessages.has(message)
             ) {
               return original(...args)
             }
