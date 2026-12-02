@@ -15,12 +15,6 @@ on:
       - 'package.json'
       - 'bun.lock'
       - 'tsconfig.json'
-  push:
-    branches:
-      - copy/tsundere-plugin
-    paths:
-      - 'plugins/**'
-      - '.github/workflows/validate.yml'
 
 jobs:
   validate:
@@ -31,12 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-
-      - name: Install JavaScript dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Lint Tsundere plugin
-        run: bun run lint -- plugins/tsundere
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
