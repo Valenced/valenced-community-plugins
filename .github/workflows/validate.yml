@@ -15,6 +15,12 @@ on:
       - 'package.json'
       - 'bun.lock'
       - 'tsconfig.json'
+  push:
+    branches:
+      - copy/tsundere-plugin
+    paths:
+      - 'plugins/**'
+      - '.github/workflows/validate.yml'
 
 jobs:
   validate:
