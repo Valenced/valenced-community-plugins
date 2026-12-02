@@ -1,8 +1,10 @@
-import { isFavoritesLabel, isRecord } from './guards'
-
-const GuildsBarListNativeId = 'guilds-bar-fast-list'
+import { isRecord } from './guards'
+import { decorateRow } from './row'
+import type { EntryKind } from './row'
 
 export const DirectMessagesRow = { section: 0, item: 0 } as const
+
+const GuildsBarListNativeId = 'guilds-bar-fast-list'
 
 type SizeFn = (section: number, item?: number) => number
 type RenderItemFn = (
@@ -16,6 +18,7 @@ interface FastListComputerLike {
 }
 
 interface FastListInstanceLike {
+	getSectionItemFromPosition?(position: number, overrides?: unknown): unknown
 	forceUpdate?(): void
 	computeBlocks?(): void
 	state?: { fastListComputer?: FastListComputerLike }
@@ -37,49 +40,63 @@ let sizeWrapper:
 	| undefined
 let renderItemWrapper: { original: unknown; fn: RenderItemFn } | undefined
 
-let favoritesSeen = false
-let favoritesRow: { section: number; item: number } | undefined
+const FavoritesSection = 1
 
-const favoritesListeners = new Set<() => void>()
-
-export function isFavoritesSeen(): boolean {
-	return favoritesSeen
+interface RowPosition {
+	section: number
+	item: number
 }
 
-export function subscribeFavorites(listener: () => void): () => void {
-	favoritesListeners.add(listener)
-	return () => favoritesListeners.delete(listener)
+let favoritesRow: RowPosition | undefined
+
+export function hasFavorites(): boolean {
+	return favoritesRow !== undefined
 }
 
-export function markFavoritesSeen(): void {
-	if (favoritesSeen) return
-	favoritesSeen = true
-	setTimeout(notifyFavorites, 0)
+function getRowKind(section: number, item: number): EntryKind | undefined {
+	if (
+		favoritesRow &&
+		section === favoritesRow.section &&
+		item === favoritesRow.item
+	) {
+		return 'favorites'
+	}
+
+	if (
+		section === DirectMessagesRow.section &&
+		item === DirectMessagesRow.item
+	) {
+		return 'dms'
+	}
+
+	return undefined
 }
 
-function notifyFavorites(): void {
-	for (const listener of favoritesListeners) listener()
-}
+function findFavoritesRow(sections: unknown): RowPosition | undefined {
+	if (!Array.isArray(sections)) return undefined
 
-function currentInstance(): FastListInstanceLike | undefined {
-	return capturedRef?.current ?? capturedInstance
+	const count: unknown = sections[FavoritesSection]
+	if (typeof count !== 'number' || count <= 0) return undefined
+
+	return { section: FavoritesSection, item: 0 }
 }
 
 function isFastListInstance(value: unknown): value is FastListInstanceLike {
-	return isRecord(value)
+	return (
+		isRecord(value) && typeof value.getSectionItemFromPosition === 'function'
+	)
 }
 
 function isFastListRef(value: unknown): value is FastListRefLike {
 	return isRecord(value) && 'current' in value
 }
 
-export function acquireButtonId(): number {
-	return nextButtonId++
+function currentInstance(): FastListInstanceLike | undefined {
+	return capturedRef?.current ?? capturedInstance
 }
 
-export function releaseButton(id: number): void {
-	if (!heights.delete(id)) return
-	recompute()
+export function acquireButtonId(): number {
+	return nextButtonId++
 }
 
 export function reportButtonHeight(id: number, height: number): void {
@@ -93,6 +110,11 @@ export function reportButtonHeight(id: number, height: number): void {
 	recompute()
 }
 
+export function releaseButton(id: number): void {
+	if (!heights.delete(id)) return
+	recompute()
+}
+
 function recompute(): void {
 	let total = 0
 	for (const height of heights.values()) total += height
@@ -102,6 +124,7 @@ function recompute(): void {
 
 	extraHeight = next
 	generation++
+
 	refreshLayoutModel()
 }
 
@@ -124,11 +147,10 @@ function refreshLayoutModel(): void {
 export function augmentGuildsBarListProps(props: unknown): unknown {
 	if (!isRecord(props)) return props
 
-	const { ref, itemSize, renderItem } = props
+	const { ref, itemSize, renderItem, sections } = props
 	if (isFastListRef(ref)) capturedRef = ref
 
-	favoritesSeen = false
-	favoritesRow = undefined
+	favoritesRow = findFavoritesRow(sections)
 
 	const size =
 		typeof itemSize === 'function'
@@ -160,10 +182,12 @@ function getSizeWrapper(original: SizeFn): SizeFn {
 	const fn: SizeFn = (section, item) => {
 		const base = original(section, item) ?? 0
 		const row = favoritesRow ?? DirectMessagesRow
-		if (section === row.section && (item ?? row.item) === row.item) {
-			return base + extraHeight
-		}
-		return base
+		const isTargetRow =
+			section === row.section && (item ?? row.item) === row.item
+
+		if (!isTargetRow) return base
+
+		return base + extraHeight
 	}
 
 	sizeWrapper = { original, generation, fn }
@@ -177,16 +201,11 @@ function getRenderItemWrapper(original: RenderItemFn): RenderItemFn {
 
 	const fn: RenderItemFn = (section, item, instance) => {
 		if (isFastListInstance(instance)) capturedInstance = instance
-
 		const element = original(section, item, instance)
 
-		if (isRecord(element) && isRecord(element.props)) {
-			if (isFavoritesLabel(element.props.label)) {
-				favoritesRow = { section, item: item ?? 0 }
-			}
-		}
-
-		return element
+		const kind =
+			typeof item === 'number' ? getRowKind(section, item) : undefined
+		return kind ? decorateRow(element, kind) : element
 	}
 
 	renderItemWrapper = { original, fn }
@@ -207,7 +226,5 @@ export function isGuildsBarListProps(props: unknown): boolean {
 export function resetLayoutBridge(): void {
 	sizeWrapper = undefined
 	renderItemWrapper = undefined
-	favoritesSeen = false
 	favoritesRow = undefined
-	favoritesListeners.clear()
 }

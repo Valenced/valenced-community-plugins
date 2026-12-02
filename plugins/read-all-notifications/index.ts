@@ -18,7 +18,7 @@ function patchGuildsBarList<Args extends [unknown, unknown?, ...unknown[]]>(
 }
 
 export default plugin({
-	start({ cleanup }) {
+	start({ cleanup, plugin }) {
 		if (plugin.startedLate) {
 			plugin.requireReload()
 			return
@@ -34,7 +34,6 @@ export default plugin({
 			resetLayoutBridge,
 		)
 	},
-
 	stop({ plugin }) {
 		plugin.requireReload()
 	},

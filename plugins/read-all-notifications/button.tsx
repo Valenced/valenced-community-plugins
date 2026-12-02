@@ -2,20 +2,14 @@ import { getAssetIdByName } from '@valenced/assets'
 import { Design } from '@valenced/discord/design'
 import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import {
-	getComponentName,
-	isComponent,
-	isFavoritesLabel,
-	isRecord,
-} from './guards'
+import { getComponentName, isComponent } from './guards'
 import {
 	acquireButtonId,
-	isFavoritesSeen,
-	markFavoritesSeen,
+	hasFavorites,
 	releaseButton,
 	reportButtonHeight,
-	subscribeFavorites,
 } from './layout'
+import { useRowKind } from './row'
 import { markAllAsRead } from './unread'
 import type { LayoutChangeEvent } from 'react-native'
 import type { AnyComponent, AnyProps } from './guards'
@@ -23,7 +17,6 @@ import type { AnyComponent, AnyProps } from './guards'
 const { IconButton } = Design
 
 const EntryComponentName = 'GuildsBarAnimatedItemWrapper'
-const DirectMessagesLabel = 'Direct Messages'
 const ContainerMarginTop = 6
 const ContainerMarginBottom = 2
 
@@ -56,41 +49,21 @@ function useButtonId(): number {
 	return id
 }
 
-function useShowOnDm(): boolean {
-	const [show, setShow] = useState(false)
-
-	useEffect(() => {
-		const check = () => setShow(!isFavoritesSeen())
-		const timer = setTimeout(check, 0)
-		const unsubscribe = subscribeFavorites(check)
-		return () => {
-			clearTimeout(timer)
-			unsubscribe()
-		}
-	}, [])
-
-	return show
-}
-
 export function createEntryPatcher() {
 	const wrappers = new WeakMap<object, AnyComponent>()
 	const wrapperTypes = new WeakSet<object>()
 	let renderingWrapper = false
 
-	function wrap(Original: AnyComponent) {
+	function wrap(Original: AnyComponent): AnyComponent {
 		const existing = wrappers.get(Original)
 		if (existing) return existing
 
 		function ReadAllEntryWrapper(props: AnyProps) {
 			renderingWrapper = true
 			try {
-				const label = isRecord(props) ? props.label : undefined
-				const isFavorites = isFavoritesLabel(label)
-
-				if (isFavorites) markFavoritesSeen()
-
-				const showOnDm = useShowOnDm()
-				const showButton = isFavorites || showOnDm
+				const kind = useRowKind()
+				const showButton =
+					kind === 'favorites' || (kind === 'dms' && !hasFavorites())
 
 				return (
 					<>
@@ -117,22 +90,11 @@ export function createEntryPatcher() {
 		)
 	}
 
-	function isLabeledProps(props: unknown, label: string): props is AnyProps {
-		return isRecord(props) && props.label === label
-	}
-
 	return function patchEntry<Args extends [unknown, unknown?, ...unknown[]]>(
 		args: Args,
 	): Args {
-		const [type, props] = args
+		const [type] = args
 		if (!isEntryType(type)) return args
-
-		if (
-			!isLabeledProps(props, DirectMessagesLabel) &&
-			!isFavoritesLabel(props.label)
-		) {
-			return args
-		}
 
 		args[0] = wrap(type)
 		return args
