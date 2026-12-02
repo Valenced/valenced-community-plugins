@@ -3,15 +3,14 @@
 import phrases from './phrases.json'
 import type { TsundereOptions } from './types'
 
-
 const replyRules: [RegExp, string[]][] = [
-  [/^(i love you|love you|ily|i like you)\\b/, phrases.loveReplies],
-  [/^(hi|hello|hey|yo|sup|good (morning|evening|afternoon))\\b/, phrases.greetingReplies],
-  [/^(bye|goodbye|good night|goodnight|gn|cya|see you|ttyl)\\b/, phrases.farewellReplies],
-  [/^(yes|yeah|yep|yup|ok|okay)\\b/, phrases.yesReplies],
-  [/^(no|nope|nah)\\b/, phrases.noReplies],
-  [/^(thanks|thank you|thx)\\b/, phrases.thanksReplies],
-  [/^(sorry|i'm sorry|im sorry)\\b/, phrases.sorryReplies],
+  [/^(i love you|love you|ily|i like you)\b/, phrases.loveReplies],
+  [/^(hi|hello|hey|yo|sup|good (morning|evening|afternoon))\b/, phrases.greetingReplies],
+  [/^(bye|goodbye|good night|goodnight|gn|cya|see you|ttyl)\b/, phrases.farewellReplies],
+  [/^(yes|yeah|yep|yup|ok|okay)\b/, phrases.yesReplies],
+  [/^(no|nope|nah)\b/, phrases.noReplies],
+  [/^(thanks|thank you|thx)\b/, phrases.thanksReplies],
+  [/^(sorry|i'm sorry|im sorry)\b/, phrases.sorryReplies],
 ]
 
 // Preserve Discord formatting, links, mentions, channels, and custom emoji.
