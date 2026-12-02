@@ -1,9 +1,12 @@
 {
   "format": 1,
-  "id": "com.hirotakammi.tsundere",
+  "id": "com.github.hirotakammi-dotcom.tsundere",
   "name": "Tsundere Mode",
   "description": "Tsundere-style message rewriting with style toggles (stuttering, openings, asides, endings, special replies) and protected Discord formatting.",
   "author": "hirotakammi-dotcom (https://github.com/hirotakammi-dotcom \"GitHub\")",
+  "contributors": [
+    "dxckie (https://github.com/dxckie-cell \"GitHub\")"
+  ],
   "version": "1.1.1",
   "dependencies": {
     "valenced.api": {
