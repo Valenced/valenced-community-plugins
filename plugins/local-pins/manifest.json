@@ -1,0 +1,17 @@
+{
+	"format": 1,
+	"id": "dxckie.local-pins",
+	"name": "Local Pins",
+	"description": "Pin messages locally and browse them in a channel's Pins tab.",
+	"author": "dxckie <772390964471791630> (https://github.com/dxckie-cell \"GitHub\")",
+	"contributors": [
+		"nexpid (https://github.com/nexpid \"GitHub\")"
+	],
+	"icon": "PinIcon",
+	"version": "1.1.7",
+	"dependencies": {
+		"valenced.api": { "version": ">=1 <2" },
+		"discord": { "version": "*" }
+	},
+	"dist": { "script": "index.js" }
+}
