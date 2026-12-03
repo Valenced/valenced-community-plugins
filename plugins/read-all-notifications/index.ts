@@ -1,6 +1,6 @@
 import { before } from '@valenced/patcher'
 import { ReactJSXRuntime } from '@valenced/react'
-import { createDirectMessagesEntryPatcher } from './button'
+import { createEntryPatcher } from './button'
 import {
 	augmentGuildsBarListProps,
 	isGuildsBarListProps,
@@ -24,7 +24,7 @@ export default plugin({
 			return
 		}
 
-		const patchEntry = createDirectMessagesEntryPatcher()
+		const patchEntry = createEntryPatcher()
 
 		cleanup(
 			before(ReactJSXRuntime, 'jsx', patchEntry),

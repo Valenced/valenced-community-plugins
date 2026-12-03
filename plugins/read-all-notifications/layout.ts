@@ -1,4 +1,6 @@
 import { isRecord } from './guards'
+import { decorateRow } from './row'
+import type { EntryKind } from './row'
 
 export const DirectMessagesRow = { section: 0, item: 0 } as const
 
@@ -37,6 +39,47 @@ let sizeWrapper:
 	| { original: unknown; generation: number; fn: SizeFn }
 	| undefined
 let renderItemWrapper: { original: unknown; fn: RenderItemFn } | undefined
+
+const FavoritesSection = 1
+
+interface RowPosition {
+	section: number
+	item: number
+}
+
+let favoritesRow: RowPosition | undefined
+
+export function hasFavorites(): boolean {
+	return favoritesRow !== undefined
+}
+
+function getRowKind(section: number, item: number): EntryKind | undefined {
+	if (
+		favoritesRow &&
+		section === favoritesRow.section &&
+		item === favoritesRow.item
+	) {
+		return 'favorites'
+	}
+
+	if (
+		section === DirectMessagesRow.section &&
+		item === DirectMessagesRow.item
+	) {
+		return 'dms'
+	}
+
+	return undefined
+}
+
+function findFavoritesRow(sections: unknown): RowPosition | undefined {
+	if (!Array.isArray(sections)) return undefined
+
+	const count: unknown = sections[FavoritesSection]
+	if (typeof count !== 'number' || count <= 0) return undefined
+
+	return { section: FavoritesSection, item: 0 }
+}
 
 function isFastListInstance(value: unknown): value is FastListInstanceLike {
 	return (
@@ -104,8 +147,10 @@ function refreshLayoutModel(): void {
 export function augmentGuildsBarListProps(props: unknown): unknown {
 	if (!isRecord(props)) return props
 
-	const { ref, itemSize, renderItem } = props
+	const { ref, itemSize, renderItem, sections } = props
 	if (isFastListRef(ref)) capturedRef = ref
+
+	favoritesRow = findFavoritesRow(sections)
 
 	const size =
 		typeof itemSize === 'function'
@@ -136,11 +181,11 @@ function getSizeWrapper(original: SizeFn): SizeFn {
 
 	const fn: SizeFn = (section, item) => {
 		const base = original(section, item) ?? 0
-		const isDirectMessagesRow =
-			section === DirectMessagesRow.section &&
-			(item ?? DirectMessagesRow.item) === DirectMessagesRow.item
+		const row = favoritesRow ?? DirectMessagesRow
+		const isTargetRow =
+			section === row.section && (item ?? row.item) === row.item
 
-		if (!isDirectMessagesRow) return base
+		if (!isTargetRow) return base
 
 		return base + extraHeight
 	}
@@ -156,7 +201,11 @@ function getRenderItemWrapper(original: RenderItemFn): RenderItemFn {
 
 	const fn: RenderItemFn = (section, item, instance) => {
 		if (isFastListInstance(instance)) capturedInstance = instance
-		return original(section, item, instance)
+		const element = original(section, item, instance)
+
+		const kind =
+			typeof item === 'number' ? getRowKind(section, item) : undefined
+		return kind ? decorateRow(element, kind) : element
 	}
 
 	renderItemWrapper = { original, fn }
@@ -177,4 +226,5 @@ export function isGuildsBarListProps(props: unknown): boolean {
 export function resetLayoutBridge(): void {
 	sizeWrapper = undefined
 	renderItemWrapper = undefined
+	favoritesRow = undefined
 }

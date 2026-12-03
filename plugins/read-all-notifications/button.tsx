@@ -2,8 +2,14 @@ import { getAssetIdByName } from '@valenced/assets'
 import { Design } from '@valenced/discord/design'
 import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { getComponentName, isComponent, isRecord } from './guards'
-import { acquireButtonId, releaseButton, reportButtonHeight } from './layout'
+import { getComponentName, isComponent } from './guards'
+import {
+	acquireButtonId,
+	hasFavorites,
+	releaseButton,
+	reportButtonHeight,
+} from './layout'
+import { useRowKind } from './row'
 import { markAllAsRead } from './unread'
 import type { LayoutChangeEvent } from 'react-native'
 import type { AnyComponent, AnyProps } from './guards'
@@ -11,7 +17,6 @@ import type { AnyComponent, AnyProps } from './guards'
 const { IconButton } = Design
 
 const EntryComponentName = 'GuildsBarAnimatedItemWrapper'
-const DirectMessagesLabel = 'Direct Messages'
 const ContainerMarginTop = 6
 const ContainerMarginBottom = 2
 
@@ -44,7 +49,7 @@ function useButtonId(): number {
 	return id
 }
 
-export function createDirectMessagesEntryPatcher() {
+export function createEntryPatcher() {
 	const wrappers = new WeakMap<object, AnyComponent>()
 	const wrapperTypes = new WeakSet<object>()
 	let renderingWrapper = false
@@ -53,13 +58,17 @@ export function createDirectMessagesEntryPatcher() {
 		const existing = wrappers.get(Original)
 		if (existing) return existing
 
-		function ReadAllDmWrapper(props: AnyProps) {
+		function ReadAllEntryWrapper(props: AnyProps) {
 			renderingWrapper = true
 			try {
+				const kind = useRowKind()
+				const showButton =
+					kind === 'favorites' || (kind === 'dms' && !hasFavorites())
+
 				return (
 					<>
 						<Original {...props} />
-						<ReadAllButton />
+						{showButton ? <ReadAllButton /> : null}
 					</>
 				)
 			} finally {
@@ -67,9 +76,9 @@ export function createDirectMessagesEntryPatcher() {
 			}
 		}
 
-		wrappers.set(Original, ReadAllDmWrapper)
-		wrapperTypes.add(ReadAllDmWrapper)
-		return ReadAllDmWrapper
+		wrappers.set(Original, ReadAllEntryWrapper)
+		wrapperTypes.add(ReadAllEntryWrapper)
+		return ReadAllEntryWrapper
 	}
 
 	function isEntryType(type: unknown): type is AnyComponent {
@@ -81,15 +90,11 @@ export function createDirectMessagesEntryPatcher() {
 		)
 	}
 
-	function isDirectMessagesProps(props: unknown): props is AnyProps {
-		return isRecord(props) && props.label === DirectMessagesLabel
-	}
-
 	return function patchEntry<Args extends [unknown, unknown?, ...unknown[]]>(
 		args: Args,
 	): Args {
-		const [type, props] = args
-		if (!isDirectMessagesProps(props) || !isEntryType(type)) return args
+		const [type] = args
+		if (!isEntryType(type)) return args
 
 		args[0] = wrap(type)
 		return args
