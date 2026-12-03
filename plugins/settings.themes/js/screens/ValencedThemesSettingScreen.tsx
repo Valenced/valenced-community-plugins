@@ -81,9 +81,12 @@ export default function ValencedThemesSettingScreen() {
 									key={kind}
 									kind={kind}
 									onPress={() =>
-										navigation.navigate(RouteNames[Setting.ValencedThemesKind], {
-											kind,
-										} satisfies KindRouteParams)
+										navigation.navigate(
+											RouteNames[Setting.ValencedThemesKind],
+											{
+												kind,
+											} satisfies KindRouteParams,
+										)
 									}
 								/>
 							))}

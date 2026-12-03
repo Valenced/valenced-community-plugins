@@ -9,7 +9,7 @@ const { AlertActionButton, AlertModal } = Design
 const { Platform } = ReactNative
 
 export default plugin({
-	start({ cleanup, jsonStorage, plugin }) {
+	start({ cleanup, plugin }) {
 		if (Platform.OS !== 'android') {
 			AlertActionCreators.openAlert(
 				'mxtiy.audiofix.unsupported-platform',
@@ -28,9 +28,11 @@ export default plugin({
 			return
 		}
 
-		const audioManager = getNativeModule('NativeAudioManagerModule') ?? getNativeModule('RTNAudioManager')
+		const audioManager =
+			getNativeModule('NativeAudioManagerModule') ??
+			getNativeModule('RTNAudioManager')
 		if (!audioManager) {
-			plugin.reportError("AudioManager module not found")
+			plugin.reportError('AudioManager module not found')
 			plugin.disable()
 			return
 		}

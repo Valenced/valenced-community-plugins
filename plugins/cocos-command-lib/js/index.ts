@@ -12,14 +12,14 @@ const commandsLib = {
 
 export default plugin({
 	start({ decorate }) {
-		patchCommands();
+		patchCommands()
 
 		decorate(plugin => {
 			plugin.api.commands = commandsLib
 		})
 	},
 	stop() {
-		unpatchCommands();
+		unpatchCommands()
 	},
 	SettingsComponent: Settings,
 })

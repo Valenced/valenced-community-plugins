@@ -1,6 +1,6 @@
+import { getAssetIdByName } from '@valenced/assets'
 import { Design } from '@valenced/discord/design'
 import { ReactNative } from '@valenced/react'
-import { getAssetIdByName } from '@valenced/assets'
 import { AVATAR_URL, GITHUB_URL, SPONSORS_URL, WEBSITE_URL } from './constants'
 
 const { Dimensions } = ReactNative
@@ -81,9 +81,7 @@ export default function DonateCard() {
 						/>
 						<Button
 							size="sm"
-							icon={getAssetIdByName(
-								'img_account_sync_github_light',
-							)}
+							icon={getAssetIdByName('img_account_sync_github_light')}
 							text="GitHub"
 							variant="primary-overlay"
 							onPress={() => Linking.openURL(GITHUB_URL)}

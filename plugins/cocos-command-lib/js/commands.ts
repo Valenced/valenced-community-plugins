@@ -43,7 +43,7 @@ export function patchCommands() {
 export function unpatchCommands() {
 	for (const unpatch of patches) unpatch()
 	patches.clear()
-};
+}
 
 export function registerCommand(command: ApplicationCommand): () => void {
 	const unsubscribe = getModules(
@@ -67,7 +67,7 @@ export function registerCommand(command: ApplicationCommand): () => void {
 
 			builtInCommands.sort(
 				(a: ApplicationCommand, b: ApplicationCommand) =>
-					parseInt(b.id!) - parseInt(a.id!),
+					parseInt(b.id!, 10) - parseInt(a.id!, 10),
 			)
 			const lastCommand = builtInCommands[builtInCommands.length - 1]
 

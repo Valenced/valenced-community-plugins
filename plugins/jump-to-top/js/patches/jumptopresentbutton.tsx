@@ -34,7 +34,7 @@ const patch = (JTPButton: any, cleanup: PluginCleanupApi) => {
 			if (ret == null) return null
 
 			const JumpToPresentIconButton = ret.props.children as IconButtonElement
-            if (!isJumpToPresentButton(JumpToPresentIconButton)) return ret
+			if (!isJumpToPresentButton(JumpToPresentIconButton)) return ret
 
 			const { type: channelType } = ChannelStore.getChannel(props.channelId)
 			// Voice channel text counts as different channel
@@ -57,6 +57,6 @@ const patch = (JTPButton: any, cleanup: PluginCleanupApi) => {
 }
 
 function isJumpToPresentButton(button: IconButtonElement) {
-    // Discord uses JumpToPresentButton for the close button on voice channels
-    return button.props?.icon === Icons.ArrowLargeDownIcon;
+	// Discord uses JumpToPresentButton for the close button on voice channels
+	return button.props?.icon === Icons.ArrowLargeDownIcon
 }

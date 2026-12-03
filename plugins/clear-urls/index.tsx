@@ -1,11 +1,10 @@
-import { Clipboard } from '@valenced/externals/react-native-clipboard'
 import { onFluxEventDispatched } from '@valenced/discord/flux'
-import { instead } from '@valenced/patcher'
+import { Clipboard } from '@valenced/externals/react-native-clipboard'
 import { getModules } from '@valenced/modules/finders'
 import { withName } from '@valenced/modules/finders/filters'
+import { instead } from '@valenced/patcher'
 import SettingsComponent from './settings'
 import { DefaultSettings } from './shared'
-import type { JsonStorage } from '@valenced/json-storage'
 import type { Settings } from './shared'
 
 interface MessagesModule {
@@ -68,7 +67,10 @@ const TRACKING_PARAMS = [
 	'referrer',
 ]
 
-const TRACKING_RE = new RegExp(`([?&])(${TRACKING_PARAMS.join('|')})=[^&]*&?`, 'gi')
+const TRACKING_RE = new RegExp(
+	`([?&])(${TRACKING_PARAMS.join('|')})=[^&]*&?`,
+	'gi',
+)
 const TRAILING_QS = /[?&]$/
 
 function cleanUrl(text: string) {
@@ -117,14 +119,22 @@ export default plugin<{ jsonStorage: Settings }>({
 					const module = mod as { default: MessagesModule }
 					cleanup(
 						instead(module.default, 'sendMessage', (args, orig) => {
-							if (jsonStorage.cache?.enabled && jsonStorage.cache?.cleanOnCopy && typeof args[1] === 'string')
+							if (
+								jsonStorage.cache?.enabled &&
+								jsonStorage.cache?.cleanOnCopy &&
+								typeof args[1] === 'string'
+							)
 								args[1] = cleanString(args[1])
 							return orig(...args)
 						}),
 					)
 					cleanup(
 						instead(module.default, 'editMessage', (args, orig) => {
-							if (jsonStorage.cache?.enabled && jsonStorage.cache?.cleanOnCopy && typeof args[2] === 'string')
+							if (
+								jsonStorage.cache?.enabled &&
+								jsonStorage.cache?.cleanOnCopy &&
+								typeof args[2] === 'string'
+							)
 								args[2] = cleanString(args[2])
 							return orig(...args)
 						}),

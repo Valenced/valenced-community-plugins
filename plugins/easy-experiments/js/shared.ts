@@ -1,11 +1,11 @@
-export interface Settings {
-  accountSwitcher: boolean,
-	accountSwitcherNotifs: boolean,
+export interface PluginSettings {
+	accountSwitcher: boolean
+	accountSwitcherNotifs: boolean
 	animatedKeyboard: boolean
-};
+}
 
-export const DefaultSettings: Settings = {
-  accountSwitcher: true,
-  accountSwitcherNotifs: true,
-  animatedKeyboard: true
-};
+export const DefaultSettings: PluginSettings = {
+	accountSwitcher: true,
+	accountSwitcherNotifs: true,
+	animatedKeyboard: true,
+}

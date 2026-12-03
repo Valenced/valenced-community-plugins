@@ -70,10 +70,13 @@ export default function ValencedThemesFontFamiliesSettingScreen({
 									subLabel={rolePicks[role]}
 									arrow
 									onPress={() =>
-										navigation.navigate(RouteNames[Setting.ValencedThemesKind], {
-											kind: 'fontPacks',
-											role,
-										} satisfies KindRouteParams)
+										navigation.navigate(
+											RouteNames[Setting.ValencedThemesKind],
+											{
+												kind: 'fontPacks',
+												role,
+											} satisfies KindRouteParams,
+										)
 									}
 								/>
 							)}

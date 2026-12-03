@@ -41,8 +41,7 @@ await writeFile(
 				'./types': { types: './types.d.ts' },
 			},
 			peerDependencies: {
-				'@valenced/types':
-					'git+https://github.com/Valenced/valenced-types.git',
+				'@valenced/types': 'git+https://github.com/Valenced/valenced-types.git',
 			},
 		},
 		null,

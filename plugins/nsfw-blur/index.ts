@@ -33,23 +33,19 @@ export default plugin({
 					if (!('default' in module)) return
 
 					cleanup(
-						before(
-							module,
-							'default',
-							args => {
-								const { message, options } = args[0] ?? {}
-								if (!message?.channel_id || !options) return args
-								if (!ChannelStore.getChannel(message.channel_id)?.isNSFW())
-									return args
-
-								options.inlineEmbedMedia = false
-								options.shouldObscureSpoiler = true
-								for (const attachment of message.attachments ?? [])
-									attachment.spoiler = true
-
+						before(module, 'default', args => {
+							const { message, options } = args[0] ?? {}
+							if (!message?.channel_id || !options) return args
+							if (!ChannelStore.getChannel(message.channel_id)?.isNSFW())
 								return args
-							},
-						),
+
+							options.inlineEmbedMedia = false
+							options.shouldObscureSpoiler = true
+							for (const attachment of message.attachments ?? [])
+								attachment.spoiler = true
+
+							return args
+						}),
 					)
 				},
 				{ returnNamespace: true },

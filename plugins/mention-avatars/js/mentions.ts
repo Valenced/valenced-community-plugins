@@ -2,10 +2,7 @@ import { getAssetIdByName } from '@valenced/assets'
 import { Constants } from '@valenced/discord/common/constants'
 import { Stores } from '@valenced/discord/flux'
 import { lookupModule } from '@valenced/modules/finders'
-import {
-	withDependencies,
-	withProps,
-} from '@valenced/modules/finders/filters'
+import { withDependencies, withProps } from '@valenced/modules/finders/filters'
 import { Image } from 'react-native'
 import type { DiscordModules } from '@valenced/discord/types'
 import type {

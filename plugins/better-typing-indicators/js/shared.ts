@@ -1,9 +1,6 @@
 import { Stores } from '@valenced/discord/flux'
 import { lookupModule } from '@valenced/modules/finders'
-import {
-	withDependencies,
-	withName,
-} from '@valenced/modules/finders/filters'
+import { withDependencies, withName } from '@valenced/modules/finders/filters'
 import type { AssetId } from '@valenced/assets/types'
 import type { DiscordModules } from '@valenced/discord/types'
 import type { JsonStorage } from '@valenced/json-storage'

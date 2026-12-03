@@ -1,71 +1,66 @@
 import { getModules } from '@valenced/modules/finders'
 import { withName } from '@valenced/modules/finders/filters'
-import { ReactNative } from '@valenced/react'
 import { after } from '@valenced/patcher'
+import { ReactNative } from '@valenced/react'
 
 function textSelection(node: any): void {
-    if (!node || typeof node !== 'object') return
+	if (!node || typeof node !== 'object') return
 
-    if (node.type === ReactNative.Text && node.props) {
-        node.props.selectable = true
+	if (node.type === ReactNative.Text && node.props) {
+		node.props.selectable = true
 
-        if (typeof node.props.onPress !== 'function') {
-            node.props.onPress = () => {}
-        }
-    }
+		if (typeof node.props.onPress !== 'function') {
+			node.props.onPress = () => {}
+		}
+	}
 
-    const children = node.props?.children
+	const children = node.props?.children
 
-    if (Array.isArray(children)) {
-        for (const child of children) {
-            textSelection(child)
-        }
-    } else if (children && typeof children === 'object') {
-        textSelection(children)
-    }
+	if (Array.isArray(children)) {
+		for (const child of children) {
+			textSelection(child)
+		}
+	} else if (children && typeof children === 'object') {
+		textSelection(children)
+	}
 }
 
 export default plugin({
-    start({ cleanup, plugin }) {
-        if (plugin.startedLate) {
-            plugin.requireReload()
-            return
-        }
+	start({ cleanup, plugin }) {
+		if (plugin.startedLate) {
+			plugin.requireReload()
+			return
+		}
 
-        cleanup(
-            getModules(
-                withName('BioText'),
-                module => {
-                    if (
-                        !('default' in module) ||
-                        typeof module.default !== 'function'
-                    ) {
-                        return
-                    }
+		cleanup(
+			getModules(
+				withName('BioText'),
+				module => {
+					if (!('default' in module) || typeof module.default !== 'function') {
+						return
+					}
 
-                    cleanup(
-                        after(module, 'default', result => {
-                            if (!result?.props) return result
+					cleanup(
+						after(module, 'default', result => {
+							if (!result?.props) return result
 
-                            result.props.selectable = true
+							result.props.selectable = true
 
-                            if (
-                                typeof result.props.onPress !== 'function'
-                            ) {
-                                result.props.onPress = () => {}
-                            }
+							if (typeof result.props.onPress !== 'function') {
+								result.props.onPress = () => {}
+							}
 
-                            textSelection(result)
+							textSelection(result)
 
-                            return result
-                        }),
-                    )
-                },
-                {
-                    returnNamespace: true,
-                    max: 1,
-                },
-            ),
-        )
-    },
+							return result
+						}),
+					)
+				},
+				{
+					returnNamespace: true,
+					max: 1,
+				},
+			),
+		)
+	},
 })
