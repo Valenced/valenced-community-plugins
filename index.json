@@ -66,13 +66,26 @@
       ],
       "icon": "FileIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/contrabag.file-size-on-picker@1.0.0.zip",
           "sha256": "98b588e76d6effc5830166fcc69da648012ec8a9eec851500dc72384255866c3",
           "size": 1860,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/contrabag.file-size-on-picker@1.0.1.zip",
+          "sha256": "a38a3a33f401559a132d2be13aa2dba2f6c6d96e575d24488e4287a112f835a2",
+          "size": 1852,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
