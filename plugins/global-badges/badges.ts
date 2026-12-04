@@ -19,6 +19,16 @@ export const Providers = {
 }
 
 export type ModStyle = 'none' | 'prefix' | 'suffix'
+/**
+ * Animated badges are drawn frame by frame, so mounting dozens at once makes a profile hitch.
+ * They are shown in batches instead, and static badges are never held back.
+ */
+const AnimatedUrl = /\.(gif|apng)(\?|#|$)|[?&]animated=true/i
+const BatchSize = 6
+const BatchDelay = 120
+/** A profile opened again after this long starts from the first batch */
+const BatchIdle = 3000
+
 
 export interface Settings {
 	left: boolean
@@ -88,11 +98,82 @@ export function createBadgeStore() {
 	let version = 0
 	const listeners = new Set<() => void>()
 	const props = new Map<string, BadgeProps>()
+	// A profile asks for the same user's badges on every render
+	const results = new Map<string, unknown[]>()
+	// How many animated badges each profile shows so far
+	const revealed = new Map<string, { count: number; seen: number }>()
+	const timers = new Set<ReturnType<typeof setTimeout>>()
+
+	function emit() {
+		version++
+		for (const listener of listeners) listener()
+	}
 
 	function notify() {
 		props.clear()
-		version++
-		for (const listener of listeners) listener()
+		results.clear()
+		revealed.clear()
+		emit()
+	}
+
+	function showMore() {
+		const timer = setTimeout(() => {
+			timers.delete(timer)
+			for (const state of revealed.values()) state.count += BatchSize
+			emit()
+		}, BatchDelay)
+		timers.add(timer)
+	}
+
+	function build(original: unknown[], userId: string, animated: number) {
+		const native = original.filter(
+			badge =>
+				!isRecord(badge) ||
+				typeof badge.id !== 'string' ||
+				!badge.id.startsWith('gb-'),
+		)
+		const badges = []
+		let seen = 0
+		let held = false
+		for (const badge of users.get(userId) ?? []) {
+			const provider = Object.entries(Providers).find(
+				([key]) => key === badge.mod,
+			)
+			if (
+				provider &&
+				settings.providers[provider[0] as keyof typeof Providers] === false
+			)
+				continue
+			const name = provider?.[1] ?? badge.mod
+			const label =
+				settings.showModStyle === 'prefix'
+					? `${name} - ${badge.tooltip}`
+					: settings.showModStyle === 'suffix'
+						? `${badge.tooltip} - ${name}`
+						: badge.tooltip
+			const id = `gb-${userId}-${encodeURIComponent(`${badge.mod}:${badge.badge}`)}`
+			props.set(id, { id, userId, source: { uri: badge.badge }, label })
+			if (AnimatedUrl.test(badge.badge) && seen++ >= animated) {
+				held = true
+				continue
+			}
+			badges.push({
+				id,
+				description: label,
+				icon: 'dummy',
+				iconSrc: badge.badge,
+			})
+		}
+		if (!badges.length)
+			return {
+				badges: native.length === original.length ? original : native,
+				held,
+			}
+		const list = orderBadges(
+			settings.left ? [...badges, ...native] : [...native, ...badges],
+			settings.badgeOrder[userId] ?? [],
+		)
+		return { badges: list, held }
 	}
 
 	return {
@@ -110,45 +191,33 @@ export function createBadgeStore() {
 			notify()
 		},
 		getProps: (id: string) => props.get(id),
-		addBadges(original: unknown[], userId: string) {
-			const native = original.filter(
-				badge =>
-					!isRecord(badge) ||
-					typeof badge.id !== 'string' ||
-					!badge.id.startsWith('gb-'),
-			)
-			const badges = []
-			for (const badge of users.get(userId) ?? []) {
-				const provider = Object.entries(Providers).find(
-					([key]) => key === badge.mod,
-				)
-				if (
-					provider &&
-					settings.providers[provider[0] as keyof typeof Providers] === false
-				)
-					continue
-				const name = provider?.[1] ?? badge.mod
-				const label =
-					settings.showModStyle === 'prefix'
-						? `${name} - ${badge.tooltip}`
-						: settings.showModStyle === 'suffix'
-							? `${badge.tooltip} - ${name}`
-							: badge.tooltip
-				const id = `gb-${userId}-${encodeURIComponent(`${badge.mod}:${badge.badge}`)}`
-				props.set(id, { id, userId, source: { uri: badge.badge }, label })
-				badges.push({
-					id,
-					description: label,
-					icon: 'dummy',
-					iconSrc: badge.badge,
-				})
+		/** `staggered` shows animated badges in batches, for the profile, and the rest of the plugin gets them all */
+		addBadges(original: unknown[], userId: string, staggered = false) {
+			const key = original
+				.map(badge => (isRecord(badge) ? String(badge.id) : ''))
+				.join()
+			let animated = Infinity
+			if (staggered) {
+				const now = Date.now()
+				let state = revealed.get(userId)
+				if (!state || now - state.seen > BatchIdle) {
+					state = { count: BatchSize, seen: now }
+					revealed.set(userId, state)
+				}
+				state.seen = now
+				animated = state.count
 			}
-			if (!badges.length)
-				return native.length === original.length ? original : native
-			return orderBadges(
-				settings.left ? [...badges, ...native] : [...native, ...badges],
-				settings.badgeOrder[userId] ?? [],
-			)
+			const cacheKey = `${userId}|${animated}|${key}`
+			const known = results.get(cacheKey)
+			if (known) return known
+			const { badges, held } = build(original, userId, animated)
+			results.set(cacheKey, badges)
+			if (held && !timers.size) showMore()
+			return badges
+		},
+		dispose: () => {
+			for (const timer of timers) clearTimeout(timer)
+			timers.clear()
 		},
 	}
 }
