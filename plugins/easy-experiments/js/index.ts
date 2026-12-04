@@ -4,56 +4,60 @@ import { Platform } from 'react-native'
 import { patchAccounts, unpatchAccounts } from './experiments/account-switcher'
 import SettingsComponent from './settings'
 import { DefaultSettings } from './shared'
-import type { Settings } from './shared'
+import type { PluginSettings } from './shared'
 
-const experimentLib = [overrideExperiment]
-
-declare module '@valenced/plugins/types' {
-	interface UnscopedPluginApi {
-		experiments: typeof experimentLib
-	}
+const experimentLib = {
+	overrideExperiment,
 }
 
-export default plugin<{ jsonStorage: Settings }>({
+export default plugin<{ jsonStorage: PluginSettings }>({
 	jsonStorage: { load: true, default: DefaultSettings },
+
 	async start({ cleanup, jsonStorage, decorate }) {
-		if (jsonStorage.cache?.accountSwitcher ?? DefaultSettings.accountSwitcher) {
-			patchAccounts()
-		}
-		if (
-			(jsonStorage.cache?.animatedKeyboard ??
-				DefaultSettings.animatedKeyboard) &&
-			Platform.OS === 'android'
-		) {
-			overrideExperiment('2025-08-animated-keyboard-android', 1)
-		}
+		const settings = { ...DefaultSettings, ...jsonStorage.cache }
 
-		cleanup(
-			jsonStorage.subscribe(update => {
-        if (
-          update.animatedKeyboard !== undefined &&
-          Platform.OS === 'android'
-        ) {
-					overrideExperiment(
-						'2025-08-animated-keyboard-android',
-						update.animatedKeyboard ? 1 : null,
-					)
-				}
-			}),
-		)
+		if (settings.accountSwitcher) patchAccounts()
+		applyExperiments(settings)
+		cleanup(jsonStorage.subscribe(applyExperiments))
 
-		decorate(plugin => {
-			plugin.api.unscoped.experiments = experimentLib
+		decorate(target => {
+			target.api.unscoped.experiments = experimentLib
 		})
 	},
+
 	async stop() {
 		unpatchAccounts()
-		if (Platform.OS === 'android') {
-			overrideExperiment('2025-08-animated-keyboard-android', null)
-		}
+		applyExperiments({
+			animatedKeyboard: false,
+			reactCompiler: false,
+			fastimage: false,
+		})
 	},
+
 	SettingsComponent,
 })
+
+function applyExperiments({
+	animatedKeyboard,
+	fastimage,
+	reactCompiler,
+}: Partial<PluginSettings>) {
+	if (animatedKeyboard !== undefined && Platform.OS === 'android') {
+		overrideExperiment(
+			'2025-08-animated-keyboard-android',
+			animatedKeyboard ? 1 : null,
+		)
+	}
+	if (fastimage !== undefined && Platform.OS === 'android') {
+		overrideExperiment('2026-10-android-fastimage-apng', fastimage ? 1 : null)
+	}
+	if (reactCompiler !== undefined) {
+		overrideExperiment(
+			'2026-09-react-compiler-mobile',
+			reactCompiler ? 1 : null,
+		)
+	}
+}
 
 export function overrideExperiment(
 	experiment: string,
@@ -62,4 +66,10 @@ export function overrideExperiment(
 	getModules(withProps('overrideBucket'), exports => {
 		exports.overrideBucket('apex', experiment, override)
 	})
+}
+
+declare module '@valenced/plugins/types' {
+	interface UnscopedPluginApi {
+		experiments: typeof experimentLib
+	}
 }

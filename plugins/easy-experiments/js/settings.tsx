@@ -17,7 +17,13 @@ type SettingComponentProps = ComponentProps<
 export default function Settings({
 	api: { jsonStorage: storage },
 }: SettingComponentProps) {
-	const { accountSwitcher, accountSwitcherNotifs, animatedKeyboard } = {
+	const {
+		accountSwitcher,
+		accountSwitcherNotifs,
+		animatedKeyboard,
+		fastimage,
+		reactCompiler,
+	} = {
 		...DefaultSettings,
 		...storage.use(),
 	}
@@ -58,9 +64,34 @@ export default function Settings({
 							}
 						/>
 					</TableRowGroup>
-        ) : (
+				) : (
 					<></>
 				)}
+
+				<TableRowGroup title="Performance">
+					{Platform.OS === 'android' ? (
+						<TableSwitchRow
+							icon={<TableRowAssetIcon name="ImageSparkleIcon" />}
+							label="FastImage"
+							subLabel="Enables FastImage for better image loading performance"
+							value={fastimage}
+							onValueChange={(enabled: boolean) =>
+								storage.set({ fastimage: enabled })
+							}
+						/>
+					) : (
+						<></>
+					)}
+					<TableSwitchRow
+						icon={<TableRowAssetIcon name="WrenchIcon" />}
+						label="React Compiler"
+						subLabel="Enables the React Compiler for better performance"
+						value={reactCompiler}
+						onValueChange={(enabled: boolean) =>
+							storage.set({ reactCompiler: enabled })
+						}
+					/>
+				</TableRowGroup>
 			</Stack>
 		</Page>
 	)

@@ -4,7 +4,7 @@
 	"name": "Easy Experiments",
 	"description": "Easily use hidden discord features such as the account-switcher!",
 	"author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"icon": "BeakerIcon",
 	"dependencies": {
 		"valenced.api": {
