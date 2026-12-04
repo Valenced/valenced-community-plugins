@@ -112,7 +112,6 @@ export function createBadgeStore() {
 	function notify() {
 		props.clear()
 		results.clear()
-		revealed.clear()
 		emit()
 	}
 
