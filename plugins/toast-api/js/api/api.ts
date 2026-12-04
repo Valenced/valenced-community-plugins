@@ -20,8 +20,8 @@ export interface ToastApi {
 	show(input: ToastInput | string): string
 	/** Update a visible toast. Its timer changes only when `duration` is patched. */
 	update(id: string, patch: Partial<ToastInput>): boolean
-	/** Close one toast by id. With no id, closes everything. */
-	close(id?: string): void
+	/** Close one toast by id. */
+	close(id: string): void
 	closeAll(): void
 	/** Close the newest toast. */
 	pop(): void

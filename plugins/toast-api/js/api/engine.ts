@@ -36,6 +36,7 @@ function resolveDurationMs(
 function arm(entry: ToastEntry): void {
 	clearTimer(entry.id)
 	if (!(entry.durationMs > 0)) return
+	// Arm this toast's timeout to dismiss it automatically after its duration.
 	const handle = setTimeout(() => {
 		timers.delete(entry.id)
 		closeId(entry.id)
@@ -133,12 +134,8 @@ export function update(id: string, patch: Partial<ToastInput>): boolean {
 	return true
 }
 
-/** Close one toast, or all toasts when no id is given. */
-export function close(id?: string): void {
-	if (id == null) {
-		closeAll()
-		return
-	}
+/** Close one toast by id. */
+export function close(id: string): void {
 	const index = getEntries().findIndex(entry => entry.id === id)
 	if (index >= 0) removeAt(index)
 }
