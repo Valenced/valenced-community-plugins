@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "fyrek1d.quick-delete",
+	"name": "Quick Delete",
+	"description": "Delete messages with one tap: skips the \"Delete Message\" confirmation popup.",
+	"author": "fyrek1d (https://github.com/fyrek1d \"GitHub\")",
+	"icon": "TrashIcon",
+	"version": "1.0.2",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1.0.0 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
