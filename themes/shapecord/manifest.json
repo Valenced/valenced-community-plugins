@@ -1,0 +1,30 @@
+{
+	"format": 1,
+	"id": "dev.cocobo1.shapecord",
+	"name": "ShapeCord",
+	"description": "Customizes Discord's UI with circles or squares",
+	"author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
+	"version": "1.0.0",
+	"icon": "ServerGridIcon",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		},
+		"valenced.api.themes": {
+			"version": "*"
+		},
+		"dev.cocobo1.painter-lib": {
+			"version": ">=1 <2"
+		}
+	},
+	"dist": {
+		"script": "index.js",
+		"android": {
+			"path": "plugin.jar",
+			"class": "app.valenced.shapecord.ShapeCordPlugin"
+		}
+	}
+}
