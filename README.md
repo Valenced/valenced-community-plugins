@@ -65,6 +65,7 @@ This repository comes **pre-installed with Valenced**. If you want to use these 
 | [No Embed Copy](plugins/no-embed-copy) | Makes pressing on an embed no longer copy its content. | thororen <848339671629299742> (https://www.thororen.com "Website") (https://github.com/thororen1234 "GitHub"), redstonekasi <265064055490871297> (https://github.com/redstonekasi "GitHub") | 1.0.0 |
 | [No Idle](plugins/no-idle) | Prevent status from idling when Discord is in the background. | k1ng_op <641266820187160576>, amsryq | 1.0.0 |
 | [NSFW Blur](plugins/nsfw-blur) | Blur images and disable embed media in NSFW channels. | thororen <848339671629299742> (https://www.thororen.com "Website") (https://github.com/thororen1234 "GitHub"), sylv256 <209015289990348800>, siguma <737597276339437578> | 1.0.0 |
+| [Painter](plugins/painter) | Provides a library to make dynamic theming easier | cocobo1 <767650984175992833> (https://cocobo1.dev "Website") (https://github.com/c0c0b01 "GitHub") (https://github.com/sponsors/c0c0b01 "Donate"), kmmiio99o <879393496627306587> (https://github.com/kmmiio99o "GitHub") | 1.0.0 |
 | [PetPet](plugins/petpet) | pet anyone with /petpet | cocobo1 <767650984175992833> (https://cocobo1.dev "Website") (https://github.com/c0c0b01 "GitHub") (https://github.com/sponsors/c0c0b01 "Donate"), Wolfie <347096063569559553> | 1.0.2 |
 | [Reactions Sheet Fix](plugins/reactions-sheet-fix) | Fixes the reactions sheet loading forever when users reacted after it was first opened. | Palm <629368283354628116> (https://github.com/sponsors/PalmDevs "Donations") (https://palmdevs.me "Website") (https://github.com/PalmDevs "GitHub") | 1.0.0 |
 | [Read All Notifications](plugins/read-all-notifications) | Mark unread server channels as read with a button under your DMs in the server list. | unalivin (https://github.com/unalivin "GitHub"), kemo (https://github.com/kem0x "GitHub") | 1.0.2 |
@@ -94,5 +95,6 @@ This repository comes **pre-installed with Valenced**. If you want to use these 
 | Name | Description | Authors | Version |
 | --- | --- | --- | --- |
 | [Google Sans Flex](themes/google-sans-flex) | Replaces Discord's gg sans with Google Sans Flex. | Palm <629368283354628116> (https://github.com/sponsors/PalmDevs "Donations") (https://palmdevs.me "Website") (https://github.com/PalmDevs "GitHub") | 1.0.0 |
+| [ShapeCord](themes/shapecord) | Customizes Discord's UI with circles or squares | cocobo1 <767650984175992833> (https://cocobo1.dev "Website") (https://github.com/c0c0b01 "GitHub") (https://github.com/sponsors/c0c0b01 "Donate") | 1.0.0 |
 
 <!-- THEMES_TABLE_END -->
