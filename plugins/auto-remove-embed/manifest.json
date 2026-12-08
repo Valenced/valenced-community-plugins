@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "com.hirotakaio.auto-remove-embed",
+  "name": "Auto-Remove Embed",
+  "description": "Automatically removes link embeds from messages you send, with support for keeping GIF links from Klipy, Tenor, Giphy, and direct GIF files.",
+  "author": "Hirotaka <958675374223532062> (https://github.com/hirotakaio \"GitHub\")",
+  "version": "1.0.3",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
