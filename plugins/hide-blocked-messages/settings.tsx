@@ -14,7 +14,7 @@ type SettingComponentProps = ComponentProps<
 export default function SettingsComponent({
 	api: { jsonStorage: storage },
 }: SettingComponentProps) {
-	const { blocked, ignored, replies } = storage.use()!
+	const { blocked, ignored, replies, typing } = storage.use()!
 
 	return (
 		<Page>
@@ -37,6 +37,13 @@ export default function SettingsComponent({
 					subLabel="Hide messages replying to blocked or ignored users."
 					value={replies ?? true}
 					onValueChange={replies => storage.set({ replies })}
+				/>
+				<TableSwitchRow
+					icon={<TableRowAssetIcon name="KeyboardIcon" />}
+					label="Hide typing"
+					subLabel="Hide blocked or ignored users from the typing indicator."
+					value={typing ?? true}
+					onValueChange={typing => storage.set({ typing })}
 				/>
 			</TableRowGroup>
 		</Page>
