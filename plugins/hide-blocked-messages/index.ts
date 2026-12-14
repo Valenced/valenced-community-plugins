@@ -1,4 +1,4 @@
-import { Stores } from '@valenced/discord/flux'
+import { onFluxEventDispatched, Stores } from '@valenced/discord/flux'
 import { JsonStorageUpdateMode } from '@valenced/json-storage'
 import { getModules } from '@valenced/modules/finders'
 import { withName } from '@valenced/modules/finders/filters'
@@ -10,6 +10,7 @@ export interface Settings {
 	blocked: boolean
 	ignored: boolean
 	replies: boolean
+	typing: boolean
 }
 
 interface BasicUser {
@@ -53,33 +54,34 @@ export default plugin<{ jsonStorage: Settings }>({
 			blocked: true,
 			ignored: true,
 			replies: false,
+			typing: true,
 		},
 	},
 	start({ cleanup, jsonStorage: storage, plugin }) {
-		function patchChatManager(ChatManager: ChatManager) {
+		const canHide = (userId?: string) => {
+			if (!userId) return false
+
 			const RelationshipStore =
 				Stores.RelationshipStore as DiscordModules.Flux.Store<{
 					isIgnored(userId: string): boolean
 					isBlocked(userId: string): boolean
 				}>
 
+			const { blocked, ignored } = storage.cache!
+
+			return (
+				(blocked && RelationshipStore.isBlocked(userId)) ||
+				(ignored && RelationshipStore.isIgnored(userId))
+			)
+		}
+
+		function patchChatManager(ChatManager: ChatManager) {
 			const MessageStore = Stores.MessageStore as DiscordModules.Flux.Store<{
 				getMessage(
 					channelId: string,
 					messageId: string,
 				): MessageStoreMessage | undefined
 			}>
-
-			const canHide = (userId?: string) => {
-				if (!userId) return false
-
-				const { blocked, ignored } = storage.cache!
-
-				return (
-					(blocked && RelationshipStore.isBlocked(userId)) ||
-					(ignored && RelationshipStore.isIgnored(userId))
-				)
-			}
 
 			// Doesn't need cleanup because we need to restart the plugin to apply changes anyway
 			instead(ChatManager.prototype, 'createRow', function (args, orig) {
@@ -91,10 +93,18 @@ export default plugin<{ jsonStorage: Settings }>({
 						// Do some checking so we don't hide false positives
 						const { channelId, id, referencedMessage } = message!
 
+						if (!storage.cache!.replies) break
+
+						// The referenced message is loaded (0 = loaded, 1 = not loaded, 2 = deleted),
+						// so the row already knows who wrote it
 						if (
-							// We can hide replies
-							storage.cache!.replies &&
-							// And the referenced message is not loaded (0 = loaded, 1 = not loaded, 2 = deleted)
+							referencedMessage?.state === 0 &&
+							canHide(referencedMessage.message?.authorId)
+						)
+							return
+
+						if (
+							// The referenced message is not loaded
 							referencedMessage?.state === 1
 						) {
 							const referenceData = MessageStore.getMessage(
@@ -134,6 +144,10 @@ export default plugin<{ jsonStorage: Settings }>({
 
 		cleanup(
 			getModules(withName<ChatManager>('ChatManager'), patchChatManager),
+			// Drop typing events from blocked or ignored users, so they never show as typing
+			onFluxEventDispatched<{ userId?: string }>('TYPING_START', payload =>
+				storage.cache!.typing !== false && canHide(payload.userId) ? undefined : payload,
+			),
 			// If settings change, mark plugin as needing reload to apply changes
 			// We can potentially try to regenerate the rows, but that would be more complex, and probably not worth it
 			storage.subscribe((_, mode) => {
