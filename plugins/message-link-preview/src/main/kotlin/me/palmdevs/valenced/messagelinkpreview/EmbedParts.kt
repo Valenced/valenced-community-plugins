@@ -11,7 +11,7 @@ import java.util.WeakHashMap
 // See res/layout/embed_view.xml
 internal class EmbedParts(dexFinder: DexFinder) {
     val setEmbed = dexFinder.findMethod {
-        matcher { usingEqStrings("margins", "embed") }
+        matcher { usingEqStrings("margins", "embed", "getFontMetrics(...)") }
     } ?: error("EmbedView.setEmbed not found")
 
     private val embedStrings = setEmbed.parameterTypes[1].declaredFields

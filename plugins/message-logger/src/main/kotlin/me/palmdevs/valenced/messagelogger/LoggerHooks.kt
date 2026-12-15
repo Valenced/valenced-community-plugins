@@ -79,7 +79,7 @@ internal class LoggerHooks(dexFinder: DexFinder) {
         val bindAccessory = dexFinder.findMethod {
             matcher {
                 paramCount(2)
-                usingEqStrings("reactions", "addNewReactionAccessibilityLabel")
+                usingEqStrings("eventHandler", "onTapGiftCodeEmbed")
             }
         } ?: error("MessageAccessoriesAdapter.onBindViewHolder not found")
 
