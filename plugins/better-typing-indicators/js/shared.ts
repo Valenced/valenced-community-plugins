@@ -1,4 +1,6 @@
-import { Stores } from '@valenced/discord/flux'
+import { ImportTrackerModuleId } from '@valenced/discord/common/import-tracker'
+import { LoggerModuleId } from '@valenced/discord/common/logger'
+import { Stores, withStoreName } from '@valenced/discord/flux'
 import { lookupModule } from '@valenced/modules/finders'
 import { withDependencies, withName } from '@valenced/modules/finders/filters'
 import type { AssetId } from '@valenced/assets/types'
@@ -159,31 +161,20 @@ let showUserProfileActionSheet: ShowUserProfileActionSheet | undefined
 
 export function openUserProfile(userId: string, channelId?: string) {
 	if (!showUserProfileActionSheet) {
-		const { relative } = withDependencies
-
-		const [, AsyncToGeneratorModuleId] = lookupModule(
-			withName('_asyncToGenerator'),
-		)
-		const [, AsyncRequireModuleId] = lookupModule(withName('asyncRequire'))
+		const { ordered, relative } = withDependencies
+		const [, UserStoreModuleId] = lookupModule(withStoreName('UserStore'))
 
 		// modules/user_profile/native/showUserProfileActionSheet.tsx
 		;[showUserProfileActionSheet] = lookupModule(
 			withName<ShowUserProfileActionSheet>('showUserProfileActionSheet').and(
-				withDependencies([
-					AsyncToGeneratorModuleId!,
-					null,
-					null,
-					null,
-					null,
-					AsyncRequireModuleId!,
-					relative(1),
-					relative(2),
-					null,
-					relative(3),
-					null,
-					null,
-					2,
-				]),
+				withDependencies(
+					ordered([
+						relative(1),
+						LoggerModuleId,
+						UserStoreModuleId,
+						ImportTrackerModuleId,
+					]),
+				),
 			),
 		)
 	}

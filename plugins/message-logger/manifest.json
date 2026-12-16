@@ -14,7 +14,7 @@
 			"version": ">=1 <2"
 		},
 		"discord": {
-			"version": ">=360.0"
+			"version": ">=358.15"
 		}
 	},
 	"dist": {
