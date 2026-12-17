@@ -1,9 +1,9 @@
 {
 	"format": 1,
-	"id": "dev.unalivin.fix-images-quality",
+	"id": "dev.ulv.fix-images-quality",
 	"name": "Fix Images Quality",
 	"description": "Raises the resolution of Discord CDN images that ask for a small size.",
-	"author": "unalivin (https://github.com/unalivin \"GitHub\")",
+	"author": "ulv (https://github.com/ulvdev \"GitHub\")",
 	"contributors": [
 		"Nuckyz (https://github.com/Nuckyz \"GitHub\")"
 	],
