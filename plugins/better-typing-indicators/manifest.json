@@ -4,14 +4,17 @@
 	"name": "Better Typing Indicators",
 	"description": "Typing indicator in channels, with user avatars, tap to open profile, and more.",
 	"author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
+	"contributors": [
+		"hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
+	],
 	"icon": "SuperReactionIcon",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
 		},
 		"discord": {
-			"version": ">=352.2"
+			"version": ">=358.15"
 		}
 	},
 	"dist": {

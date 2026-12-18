@@ -54,7 +54,6 @@ internal class ChatListSpacing(dexFinder: DexFinder) {
         matcher {
             declaredClass(RECYCLER_VIEW)
             paramCount(0)
-            addCaller(DexMethod(setFloating).serialize())
             addInvoke($$"Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;")
         }
     } ?: error("RecyclerView.markItemDecorInsetsDirty not found")
