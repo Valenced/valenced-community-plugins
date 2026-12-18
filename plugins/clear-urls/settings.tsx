@@ -14,7 +14,10 @@ type SettingComponentProps = ComponentProps<
 export default function SettingsComponent({
 	api: { jsonStorage: storage },
 }: SettingComponentProps) {
-	const { enabled, cleanOnCopy } = { ...DefaultSettings, ...storage.use() }
+	const { enabled, cleanOnCopy, cleanIncoming } = {
+		...DefaultSettings,
+		...storage.use(),
+	}
 
 	return (
 		<Page>
@@ -28,6 +31,11 @@ export default function SettingsComponent({
 					label="Clean copied links"
 					value={cleanOnCopy}
 					onValueChange={cleanOnCopy => storage.set({ cleanOnCopy })}
+				/>
+				<TableSwitchRow
+					label="Clean incoming messages"
+					value={cleanIncoming}
+					onValueChange={cleanIncoming => storage.set({ cleanIncoming })}
 				/>
 			</TableRowGroup>
 		</Page>
