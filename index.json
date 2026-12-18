@@ -133,7 +133,7 @@
       ],
       "icon": "AppsIcon",
       "channels": {
-        "latest": "2.0.0"
+        "latest": "2.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -159,6 +159,19 @@
             },
             "discord": {
               "version": "*"
+            }
+          }
+        },
+        "2.0.1": {
+          "url": "https://community.valenced.app/pool/dev.cocobo1.command-lib@2.0.1.zip",
+          "sha256": "d0f2b82d6eaae13ae4ee350da148db316873f8b23d36ee039fad8143cf0c8c6f",
+          "size": 2939,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             }
           }
         }
@@ -695,7 +708,7 @@
       "author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
       "icon": "ChatCheckIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -708,6 +721,19 @@
             },
             "discord": {
               "version": ">=350.2"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/palmdevs.better-chat-buttons@1.0.1.zip",
+          "sha256": "5875e1411c66fba695cf4c19bf34245b4f0a7808e2b8c1beece72cf36bf21abb",
+          "size": 1961,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             }
           }
         }
@@ -1246,7 +1272,7 @@
       ],
       "icon": "LettersIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -1259,6 +1285,19 @@
             },
             "discord": {
               "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/thororen.character-counter@1.0.1.zip",
+          "sha256": "22ed03ad8e81ff76fccbf33731778f2e60147be3254de899e6618ec0130c9a28",
+          "size": 1539,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             }
           }
         }
@@ -1397,7 +1436,7 @@
       ],
       "icon": "WrenchIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -1420,6 +1459,27 @@
               "optional": true
             }
           }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/valenced.developer-kit@1.0.1.zip",
+          "sha256": "64f7bb602df8c65099d8f3c59ebc8185e5ab772cff9153c81b680fadf3157d07",
+          "size": 21963,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            },
+            "valenced.settings": {
+              "version": "*",
+              "optional": true
+            },
+            "valenced.api.hidden": {
+              "version": "*",
+              "optional": true
+            }
+          }
         }
       }
     },
@@ -1432,7 +1492,7 @@
       ],
       "icon": "PaintPaletteIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -1445,6 +1505,24 @@
             },
             "discord": {
               "version": "*"
+            },
+            "valenced.settings": {},
+            "valenced.api.themes": {
+              "version": ">=1 <2"
+            },
+            "valenced.settings.plugins": {}
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/valenced.settings.themes@1.0.1.zip",
+          "sha256": "9664d4d1b524edd026220e00102757882b208706d45a4177329c05968c532a95",
+          "size": 9466,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             },
             "valenced.settings": {},
             "valenced.api.themes": {
@@ -1556,7 +1634,7 @@
       "author": "Wolfie <347096063569559553> (https://wolfies.org/ \"Website\") (https://github.com/Wolfkid200444 \"GitHub\")",
       "icon": "SoundboardSlashIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -1569,6 +1647,19 @@
             },
             "discord": {
               "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/wolfie.sound-controls@1.0.1.zip",
+          "sha256": "e8bcd06bbdbdd98a18f65c5e0f9d404c09f627348bc3b8b966388d0b5d43f3d4",
+          "size": 2452,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             }
           }
         }
