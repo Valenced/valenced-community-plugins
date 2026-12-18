@@ -85,8 +85,6 @@ This repository comes **pre-installed with Valenced**. If you want to use these 
 | [ValidUser](plugins/valid-user) | Resolves @unknown-user mentions to a normal clickable mention. | k1ng_op <641266820187160576> (https://github.com/k1ng0p "GitHub") | 1.0.0 |
 | [Who Reacted](plugins/who-reacted) | Shows the avatars of up to 5 people who reacted on each reaction in chat. | Palm <629368283354628116> (https://github.com/sponsors/PalmDevs "Donations") (https://palmdevs.me "Website") (https://github.com/PalmDevs "GitHub"), hieuxyz <994819569795485747> (https://github.com/hieuxyz00 "GitHub") | 1.0.1 |
 | [YouBar+](plugins/youbar-plus) | Add settings, DM and favorites buttons to the You Bar. | Purple_Ξye™ <646535537334812682> (https://github.com/Purple-EyeZ "GitHub") | 1.0.0 |
-| [Maths+](plugins/maths-plus) | Allows to solve Maths in brackets <<>>, supports many symbols. | Xezjk <985520795126206464> (https://github.com/xezjk "GitHub") | 1.1.0 |
-| [Animal Commands](plugins/animal-commands) | Adds multiple animals random images commands. Fetches images through multiple APIs. | Xezjk <985520795126206464> (https://github.com/xezjk "GitHub") | 1.1.6 |
 
 <!-- PLUGINS_TABLE_END -->
 
