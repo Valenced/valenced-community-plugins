@@ -865,7 +865,7 @@
       "author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
       "icon": "DenyIcon",
       "channels": {
-        "latest": "1.1.0"
+        "latest": "1.1.1"
       },
       "versions": {
         "1.0.0": {
@@ -885,6 +885,19 @@
           "url": "https://community.valenced.app/pool/palmdevs.hide-blocked-messages@1.1.0.zip",
           "sha256": "ecdad802149e904fa6fe65dec49c5196b7feb219a6bc4e008506fb7b05dc5c71",
           "size": 1565,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.1.1": {
+          "url": "https://community.valenced.app/pool/palmdevs.hide-blocked-messages@1.1.1.zip",
+          "sha256": "7d0168863797d735ba404d8515812f740baca722c4be0e036bf8b94bd58f59db",
+          "size": 1558,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
