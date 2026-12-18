@@ -93,7 +93,7 @@ export default function ValencedThemesSettingScreen() {
 						</Stack>
 					))}
 				</Stack>
-				<Text variant="text-sm/medium" color="text-muted">
+				<Text variant="body-sm/medium" color="text-muted">
 					Theme plugins provide colors, fonts, icons and emojis. Fonts and
 					emojis apply after a reload.
 				</Text>

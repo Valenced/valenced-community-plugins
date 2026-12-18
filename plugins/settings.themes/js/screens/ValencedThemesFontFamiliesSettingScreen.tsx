@@ -42,7 +42,7 @@ export default function ValencedThemesFontFamiliesSettingScreen({
 		<ScrollView contentContainerStyle={styles.content}>
 			<Page>
 				<ReloadButton />
-				<Text variant="text-sm/medium" color="text-muted">
+				<Text variant="body-sm/medium" color="text-muted">
 					Pick sans serif and monospace fonts apart, or each font Discord uses
 					from any font pack. Only fonts some pack provides are listed. Fonts
 					apply after a reload.

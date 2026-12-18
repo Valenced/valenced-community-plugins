@@ -59,7 +59,7 @@ export default function DonateCard() {
 						</Text>
 					</View>
 					<View style={{ marginBottom: 12 }}>
-						<Text variant="text-md/medium">
+						<Text variant="body-md/medium">
 							You can support the development of my plugins by sponsoring on
 							GitHub!
 						</Text>

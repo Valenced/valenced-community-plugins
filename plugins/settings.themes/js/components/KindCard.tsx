@@ -55,11 +55,11 @@ export default function KindCard({
 				</Stack>
 				<Stack spacing={PREVIEW_SPACING}>
 					<Stack spacing={0}>
-						<Text variant="text-sm/semibold" color="text-muted">
+						<Text variant="body-sm/semibold" color="text-muted">
 							{tab}
 						</Text>
 						<Text
-							variant="heading-lg/bold"
+							variant="heading-lg/semibold"
 							color="text-strong"
 							numberOfLines={2}
 							style={fontFamily ? { fontFamily } : undefined}
@@ -87,7 +87,7 @@ export default function KindCard({
 						<Stack spacing={0}>
 							{Boolean(groupName) && (
 								<Text
-									variant="text-xs/medium"
+									variant="body-xs/medium"
 									color="text-muted"
 									numberOfLines={1}
 								>
@@ -96,7 +96,7 @@ export default function KindCard({
 							)}
 							{Boolean(detail) && (
 								<Text
-									variant="text-xs/medium"
+									variant="body-xs/medium"
 									color="text-muted"
 									numberOfLines={1}
 								>

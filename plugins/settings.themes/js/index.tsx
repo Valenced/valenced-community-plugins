@@ -40,9 +40,9 @@ export default plugin<{ jsonStorage: Settings }>({
 			ToastActionCreators.open('VALENCED_THEMES_GUIDE', {
 				icon: lookupGeneratedIconComponent('LightbulbIcon'),
 				text: (
-					<Design.Text variant="text-md/normal" color="text-strong">
+					<Design.Text variant="body-md/normal" color="text-strong">
 						You can now access:{' \n'}
-						<Design.Text variant="text-md/bold">
+						<Design.Text variant="body-md/semibold">
 							Settings &gt; Valenced &gt; Themes
 						</Design.Text>
 					</Design.Text>

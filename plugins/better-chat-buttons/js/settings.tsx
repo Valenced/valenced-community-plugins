@@ -25,7 +25,7 @@ export function SettingsComponent({ api }: Props) {
 				<Stack spacing={24}>
 					<Text
 						color="text-feedback-critical"
-						variant="text-md/semibold"
+						variant="body-md/semibold"
 						style={{ textAlign: 'center' }}
 					>
 						❗ Changes are only applied when you restart the app

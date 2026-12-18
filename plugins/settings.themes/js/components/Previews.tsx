@@ -134,7 +134,7 @@ export function subLabelOf(kind: EntryKind, option: OptionEntry): ReactNode {
 	return (
 		<Stack spacing={PREVIEW_SPACING}>
 			{Boolean(option.description) && (
-				<Text variant="text-sm/medium" color="text-muted">
+				<Text variant="body-sm/medium" color="text-muted">
 					{option.description}
 				</Text>
 			)}
@@ -224,7 +224,7 @@ function FontPreview({ option }: { option: OptionEntry }) {
 
 	if (!families.bold)
 		return (
-			<Text variant="text-md/normal" style={style}>
+			<Text variant="body-md/normal" style={style}>
 				{mono
 					? 'const fox = jump(over, lazyDog) // 0O 1lI'
 					: 'The quick brown fox jumps over the lazy dog'}
@@ -233,7 +233,7 @@ function FontPreview({ option }: { option: OptionEntry }) {
 
 	// Nested spans inherit text styling via React Native Text
 	return (
-		<Text variant="text-md/normal" style={style}>
+		<Text variant="body-md/normal" style={style}>
 			The quick <RNText style={{ fontFamily: families.bold }}>brown fox</RNText>{' '}
 			<RNText style={styles.italic}>jumps over</RNText> the lazy dog
 		</Text>

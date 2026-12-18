@@ -8,13 +8,13 @@
 		"creations <209830981060788225> (https://creations.works \"Website\") (https://github.com/creationsss \"GitHub\")"
 	],
 	"icon": "LettersIcon",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
 		},
 		"discord": {
-			"version": "*"
+			"version": ">=358.15"
 		}
 	},
 	"dist": {

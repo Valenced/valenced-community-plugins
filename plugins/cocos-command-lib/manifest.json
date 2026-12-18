@@ -7,14 +7,14 @@
 	"contributors": [
 		"kmmiio99o <879393496627306587> (https://github.com/kmmiio99o \"GitHub\")"
 	],
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"icon": "AppsIcon",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
 		},
 		"discord": {
-			"version": "*"
+			"version": ">=358.15"
 		}
 	},
 	"dist": {

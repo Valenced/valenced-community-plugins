@@ -100,7 +100,7 @@ function SizeTag({ uri }: { uri: string }) {
 						? 'text-feedback-critical'
 						: 'text-default'
 				}
-				variant="text-xs/bold"
+				variant="body-xs/semibold"
 			>
 				{formatBytes(size)}
 			</Text>

@@ -52,7 +52,7 @@ export function OptionList({ kind, sections, empty }: OptionListProps) {
 			ListHeaderComponent={reloadNeeded ? <ReloadButton /> : null}
 			ListFooterComponent={
 				empty ? (
-					<Text variant="text-sm/medium" color="text-muted">
+					<Text variant="body-sm/medium" color="text-muted">
 						{empty}
 					</Text>
 				) : null
@@ -134,12 +134,12 @@ function SectionHeader({ section }: { section: Section }) {
 		<Stack direction="horizontal" spacing={8} align="center">
 			<Stack spacing={4} style={styles.flex}>
 				{Boolean(section.title) && (
-					<Text variant="heading-xl/bold" color="text-strong">
+					<Text variant="heading-xl/semibold" color="text-strong">
 						{section.title}
 					</Text>
 				)}
 				{Boolean(section.subtitle) && (
-					<Text variant="text-md/medium" color="text-muted">
+					<Text variant="body-md/medium" color="text-muted">
 						{section.subtitle}
 					</Text>
 				)}

@@ -79,7 +79,7 @@ function CharacterCounter({ ref, style }: CounterProps) {
 		<View style={style} pointerEvents="none">
 			<View style={styles.container}>
 				<Text
-					variant="text-xxs/semibold"
+					variant="body-xxs/semibold"
 					color={colorEffects ? getColor(length / max) : 'text-muted'}
 				>
 					{length}/{max}

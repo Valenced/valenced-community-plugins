@@ -55,15 +55,15 @@ export default function EvalJSSettingScreen() {
 					<TableRow
 						label="Inspect depth"
 						subLabel="The depth of the object to inspect."
-						trailing={<Text variant="text-sm/normal">{inspectDepth}</Text>}
+						trailing={<Text variant="body-sm/normal">{inspectDepth}</Text>}
 					/>
 				</TableRowGroup>
 				<Slider
-					endIcon={<Text variant="text-sm/normal">10</Text>}
+					endIcon={<Text variant="body-sm/normal">10</Text>}
 					maximumValue={10}
 					minimumValue={0}
 					onValueChange={setInspectDepth}
-					startIcon={<Text variant="text-sm/normal">0</Text>}
+					startIcon={<Text variant="body-sm/normal">0</Text>}
 					step={1}
 					value={inspectDepth}
 				/>

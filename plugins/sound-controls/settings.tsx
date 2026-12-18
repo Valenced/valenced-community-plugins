@@ -43,7 +43,7 @@ export default function SettingsComponent({ api: { jsonStorage } }: Props) {
 										canPreview(name) ? (
 											<Text
 												key={name}
-												variant="text-sm/normal"
+												variant="body-sm/normal"
 												color="text-link"
 												accessibilityRole="button"
 												accessibilityLabel={`Preview ${label.toLowerCase()}${names.length > 1 ? ` ${index + 1}` : ''}`}
@@ -65,7 +65,7 @@ export default function SettingsComponent({ api: { jsonStorage } }: Props) {
 													: 'Preview Sound'}
 											</Text>
 										) : (
-											<Text key={name} variant="text-sm/normal">
+											<Text key={name} variant="body-sm/normal">
 												Preview is unavailable
 											</Text>
 										),

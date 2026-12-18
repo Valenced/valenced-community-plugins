@@ -118,7 +118,7 @@ function ChannelListAppearanceSettings({ storage }: { storage: Storage }) {
 					icon={<TableRowAssetIcon name="GroupIcon" />}
 					label="Maximum avatars"
 					trailing={
-						<Text variant="text-sm/medium" color="text-muted">
+						<Text variant="body-sm/medium" color="text-muted">
 							{maxAvatars}
 						</Text>
 					}

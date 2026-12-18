@@ -13,7 +13,7 @@ function CommandCard({ command }: { command: ApplicationCommand }) {
 				<Text variant="heading-md/semibold">
 					/{command.displayName ?? command.name}
 				</Text>
-				<Text variant="text-sm/normal">
+				<Text variant="body-sm/normal">
 					{command.displayDescription ?? command.description}
 				</Text>
 			</View>

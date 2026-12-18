@@ -191,7 +191,7 @@ function openAssetDisplayAlert(
 							),
 						)}
 					</TableRowGroup>
-					<Text color="text-feedback-critical" variant="text-xs/semibold">
+					<Text color="text-feedback-critical" variant="body-xs/semibold">
 						Note: Asset IDs and module IDs are not consistent between app
 						launches and app versions respectively and should only be used when
 						absolutely needed.
@@ -207,7 +207,7 @@ function PreviewUnavailable({ type }: { type: string }) {
 		<Text
 			color="text-feedback-critical"
 			style={styles.centeredText}
-			variant="text-sm/medium"
+			variant="body-sm/medium"
 		>
 			Asset type {type.toUpperCase()} is not supported for preview.
 		</Text>
