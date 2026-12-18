@@ -90,8 +90,9 @@ export default plugin<{ jsonStorage: Settings }>({
 				switch (type) {
 					// Normal message row (has row.message)
 					case 1: {
+						if (!message) break
 						// Do some checking so we don't hide false positives
-						const { channelId, id, referencedMessage } = message!
+						const { channelId, id, referencedMessage } = message
 
 						if (!storage.cache!.replies) break
 
@@ -146,7 +147,9 @@ export default plugin<{ jsonStorage: Settings }>({
 			getModules(withName<ChatManager>('ChatManager'), patchChatManager),
 			// Drop typing events from blocked or ignored users, so they never show as typing
 			onFluxEventDispatched<{ userId?: string }>('TYPING_START', payload =>
-				storage.cache!.typing !== false && canHide(payload.userId) ? undefined : payload,
+				storage.cache!.typing !== false && canHide(payload.userId)
+					? undefined
+					: payload,
 			),
 			// If settings change, mark plugin as needing reload to apply changes
 			// We can potentially try to regenerate the rows, but that would be more complex, and probably not worth it
