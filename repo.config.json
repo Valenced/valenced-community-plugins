@@ -1,18 +1,5 @@
 {
 	"name": "Valenced Community Plugins",
 	"description": "Plugins maintained by the Valenced community.",
-	"channels": {
-		"palmdevs.better-typing-indicators": {
-			"352.6": "1.0.0"
-		},
-		"palmdevs.message-link-preview": {
-			"352.6": "1.0.0"
-		},
-		"palmdevs.message-logger": {
-			"352.6": "1.0.0"
-		},
-		"palmdevs.who-reacted": {
-			"352.6": "1.0.0"
-		}
-	}
+	"channels": {}
 }
