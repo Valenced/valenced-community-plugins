@@ -717,9 +717,12 @@
       "name": "Better Typing Indicators",
       "description": "Typing indicator in channels, with user avatars, tap to open profile, and more.",
       "author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
+      "contributors": [
+        "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
+      ],
       "icon": "SuperReactionIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -732,6 +735,19 @@
             },
             "discord": {
               "version": ">=352.2"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/palmdevs.better-typing-indicators@1.0.1.zip",
+          "sha256": "fb60fad51081a3c4debe30e5752079adf6929f104ea5970c0375923ce66ee1dd",
+          "size": 14927,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             }
           }
         }
@@ -930,9 +946,12 @@
       "name": "Message Link Preview",
       "description": "Preview and interact with messages that you've got linked to.",
       "author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
+      "contributors": [
+        "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
+      ],
       "icon": "ChatIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -947,6 +966,19 @@
               "version": ">=352.2"
             }
           }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/palmdevs.message-link-preview@1.0.1.zip",
+          "sha256": "a2622f33382c193eee6a880972e2b14ba569950a68809868c95d6bcc245a0cf4",
+          "size": 33451,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
         }
       }
     },
@@ -954,9 +986,12 @@
       "name": "Message Logger",
       "description": "Keep deleted messages, attachments, and edit history.",
       "author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
+      "contributors": [
+        "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
+      ],
       "icon": "ChatXIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -969,6 +1004,19 @@
             },
             "discord": {
               "version": ">=352.2"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/palmdevs.message-logger@1.0.1.zip",
+          "sha256": "ca1e0b1595549ee05e5db50de053151edd647aa74365c28916070a3d7883eece",
+          "size": 22386,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             }
           }
         }
@@ -1101,9 +1149,12 @@
       "name": "Who Reacted",
       "description": "Shows the avatars of up to 5 people who reacted on each reaction in chat.",
       "author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
+      "contributors": [
+        "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
+      ],
       "icon": "ReactionIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
@@ -1116,6 +1167,19 @@
             },
             "discord": {
               "version": ">=352.2"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/palmdevs.who-reacted@1.0.1.zip",
+          "sha256": "66c2117adb15ba047def87e18f64c323b08feaf57d0e3ccba4efc5898c39f49e",
+          "size": 28225,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             }
           }
         }
