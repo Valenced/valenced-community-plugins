@@ -126,8 +126,8 @@ function ChannelListAppearanceSettings({ storage }: { storage: Storage }) {
 						<View style={styles.slider}>
 							<Slider
 								step={1}
-								minimumValue={1}
-								maximumValue={MAX_AVATARS}
+								minValue={1}
+								maxValue={MAX_AVATARS}
 								value={maxAvatars}
 								onChange={maxAvatars =>
 									storage.set({ channel: { maxAvatars } })

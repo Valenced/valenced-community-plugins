@@ -39,8 +39,8 @@ export default function SettingsComponent({
 									</Text>
 									<Slider
 										step={1}
-										minimumValue={1}
-										maximumValue={MaxReactionsLimit}
+										minValue={1}
+										maxValue={MaxReactionsLimit}
 										value={maxReactions}
 										onChange={maxReactions => storage.set({ maxReactions })}
 									/>

@@ -71,8 +71,8 @@ function EmojisSettings({ api }: FakeNitroSettingsComponentProps) {
 					}
 					subLabel={
 						<Slider
-							maximumValue={emojiSizeLadder.length - 1}
-							minimumValue={0}
+							maxValue={emojiSizeLadder.length - 1}
+							minValue={0}
 							onChange={index => {
 								const size = emojiSizeLadder[Math.round(index)]
 								if (size !== undefined) {
@@ -144,8 +144,8 @@ function StickersSettings({ api }: FakeNitroSettingsComponentProps) {
 					}
 					subLabel={
 						<Slider
-							maximumValue={stickerSizeLadder.length - 1}
-							minimumValue={0}
+							maxValue={stickerSizeLadder.length - 1}
+							minValue={0}
 							onChange={index => {
 								const size = stickerSizeLadder[Math.round(index)]
 								if (size !== undefined) {

@@ -210,8 +210,8 @@ function SliderRow({
 			subLabel={
 				<Slider
 					value={current}
-					minimumValue={min}
-					maximumValue={max}
+					minValue={min}
+					maxValue={max}
 					step={step}
 					onChange={setCurrent}
 					onChangeEnd={onCommit}

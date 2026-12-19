@@ -52,8 +52,8 @@ export default function SettingsComponent({
 									</Text>
 									<Slider
 										step={1}
-										minimumValue={1}
-										maximumValue={MaxPreviewsLimit}
+										minValue={1}
+										maxValue={MaxPreviewsLimit}
 										value={maxPreviews}
 										onChange={maxPreviews => storage.set({ maxPreviews })}
 									/>
@@ -75,8 +75,8 @@ export default function SettingsComponent({
 									</Text>
 									<Slider
 										step={MaxHeightRange.step}
-										minimumValue={MaxHeightRange.min}
-										maximumValue={MaxHeightRange.max}
+										minValue={MaxHeightRange.min}
+										maxValue={MaxHeightRange.max}
 										value={maxHeight}
 										onChange={maxHeight => storage.set({ maxHeight })}
 									/>

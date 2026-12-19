@@ -60,8 +60,8 @@ export default function EvalJSSettingScreen() {
 				</TableRowGroup>
 				<Slider
 					endIcon={<Text variant="body-sm/normal">10</Text>}
-					maximumValue={10}
-					minimumValue={0}
+					maxValue={10}
+					minValue={0}
 					onChange={setInspectDepth}
 					startIcon={<Text variant="body-sm/normal">0</Text>}
 					step={1}
