@@ -84,7 +84,7 @@ internal class FontOverrides(
     private val failed = ConcurrentHashMap.newKeySet<Key>()
     private val brokenFiles = ConcurrentHashMap.newKeySet<String>()
 
-    fun handles(names: List<String>) = names.any { it in families }
+    fun handles(names: List<String>) = names.firstOrNull() in families
 
     fun typeface(name: String, weight: Int, italic: Boolean, assets: AssetManager?): Typeface? {
         val key = Key(name, weight, italic)

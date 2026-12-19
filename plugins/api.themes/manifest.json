@@ -7,10 +7,11 @@
 	"contributors": [
 		"Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
 		"Ushie <399862294143696897> (https://github.com/Ushie \"GitHub\")",
-		"cocobo1 <767650984175992833> (https://github.com/C0C0B01 \"GitHub\")"
+		"cocobo1 <767650984175992833> (https://github.com/C0C0B01 \"GitHub\")",
+		"hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
 	],
 	"icon": "PaintPaletteIcon",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
