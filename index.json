@@ -1405,11 +1405,12 @@
       "contributors": [
         "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
         "Ushie <399862294143696897> (https://github.com/Ushie \"GitHub\")",
-        "cocobo1 <767650984175992833> (https://github.com/C0C0B01 \"GitHub\")"
+        "cocobo1 <767650984175992833> (https://github.com/C0C0B01 \"GitHub\")",
+        "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
       ],
       "icon": "PaintPaletteIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -1429,6 +1430,19 @@
           "url": "https://community.valenced.app/pool/valenced.api.themes@1.0.1.zip",
           "sha256": "9fe44a0f16635b5eb835c9355ca9a5255addd7e028ea3a963a98a55e469be3ab",
           "size": 65380,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=352.2"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/valenced.api.themes@1.0.2.zip",
+          "sha256": "3404d287c0d0d0531d5a14e7301920f149e990d33ebb18be995e870ce1191180",
+          "size": 65357,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
