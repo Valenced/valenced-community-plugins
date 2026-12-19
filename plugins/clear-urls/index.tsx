@@ -68,15 +68,16 @@ const TRACKING_PARAMS = [
 ]
 
 const TRACKING_RE = new RegExp(
-	`([?&])(${TRACKING_PARAMS.join('|')})=[^&]*&?`,
+	`([?&])(${TRACKING_PARAMS.join('|')})=[^&\\s#]*`,
 	'gi',
 )
-const TRAILING_QS = /[?&]$/
+const TRAILING_QS = /[?&](?=\s|$)/
 
 function cleanUrl(text: string) {
 	return text
 		.replace(TRACKING_RE, '$1')
-		.replace(/([?&])+/g, '$1')
+		.replace(/([?&])+/g, m => m[0])
+		.replace(/&(?=#)/g, '')
 		.replace(TRAILING_QS, '')
 		.replace(/\?#/, '#')
 }
@@ -95,17 +96,22 @@ export default plugin<{ jsonStorage: Settings }>({
 	},
 	start({ cleanup, jsonStorage }) {
 		cleanup(
-			instead(Clipboard, 'setString', (args, orig) => {
-				if (jsonStorage.cache?.enabled && jsonStorage.cache?.cleanOnCopy) {
-					args[0] = cleanString(args[0])
-				}
-				return orig(...args)
-			}),
+			instead(
+				Clipboard,
+				'setString',
+				(args: any[], orig: (...a: any[]) => any) => {
+					if (jsonStorage.cache?.enabled && jsonStorage.cache?.cleanOnCopy) {
+						args[0] = cleanString(args[0])
+					}
+					return orig(...args)
+				},
+			),
 		)
 
 		cleanup(
 			onFluxEventDispatched('MESSAGE_CREATE', evt => {
-				if (!jsonStorage.cache?.enabled) return evt
+				if (!jsonStorage.cache?.enabled || !jsonStorage.cache?.cleanIncoming)
+					return evt
 				const msg = evt?.message
 				if (msg?.content) msg.content = cleanString(msg.content)
 				return evt
