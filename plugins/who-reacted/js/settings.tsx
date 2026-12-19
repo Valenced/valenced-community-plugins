@@ -42,9 +42,7 @@ export default function SettingsComponent({
 										minimumValue={1}
 										maximumValue={MaxReactionsLimit}
 										value={maxReactions}
-										onValueChange={maxReactions =>
-											storage.set({ maxReactions })
-										}
+										onChange={maxReactions => storage.set({ maxReactions })}
 									/>
 								</Stack>
 							}

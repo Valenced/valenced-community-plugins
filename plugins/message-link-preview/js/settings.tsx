@@ -55,7 +55,7 @@ export default function SettingsComponent({
 										minimumValue={1}
 										maximumValue={MaxPreviewsLimit}
 										value={maxPreviews}
-										onValueChange={maxPreviews => storage.set({ maxPreviews })}
+										onChange={maxPreviews => storage.set({ maxPreviews })}
 									/>
 								</Stack>
 							}
@@ -78,7 +78,7 @@ export default function SettingsComponent({
 										minimumValue={MaxHeightRange.min}
 										maximumValue={MaxHeightRange.max}
 										value={maxHeight}
-										onValueChange={maxHeight => storage.set({ maxHeight })}
+										onChange={maxHeight => storage.set({ maxHeight })}
 									/>
 								</Stack>
 							}

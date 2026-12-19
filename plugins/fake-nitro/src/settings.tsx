@@ -73,7 +73,7 @@ function EmojisSettings({ api }: FakeNitroSettingsComponentProps) {
 						<Slider
 							maximumValue={emojiSizeLadder.length - 1}
 							minimumValue={0}
-							onValueChange={index => {
+							onChange={index => {
 								const size = emojiSizeLadder[Math.round(index)]
 								if (size !== undefined) {
 									api.jsonStorage.set({
@@ -146,7 +146,7 @@ function StickersSettings({ api }: FakeNitroSettingsComponentProps) {
 						<Slider
 							maximumValue={stickerSizeLadder.length - 1}
 							minimumValue={0}
-							onValueChange={index => {
+							onChange={index => {
 								const size = stickerSizeLadder[Math.round(index)]
 								if (size !== undefined) {
 									api.jsonStorage.set({

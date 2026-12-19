@@ -129,7 +129,7 @@ function ChannelListAppearanceSettings({ storage }: { storage: Storage }) {
 								minimumValue={1}
 								maximumValue={MAX_AVATARS}
 								value={maxAvatars}
-								onValueChange={maxAvatars =>
+								onChange={maxAvatars =>
 									storage.set({ channel: { maxAvatars } })
 								}
 							/>

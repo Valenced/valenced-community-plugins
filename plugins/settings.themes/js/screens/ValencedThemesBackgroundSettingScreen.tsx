@@ -213,8 +213,8 @@ function SliderRow({
 					minimumValue={min}
 					maximumValue={max}
 					step={step}
-					onValueChange={setCurrent}
-					onSlidingComplete={onCommit}
+					onChange={setCurrent}
+					onChangeEnd={onCommit}
 				/>
 			}
 		/>

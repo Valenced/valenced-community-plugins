@@ -62,7 +62,7 @@ export default function EvalJSSettingScreen() {
 					endIcon={<Text variant="body-sm/normal">10</Text>}
 					maximumValue={10}
 					minimumValue={0}
-					onValueChange={setInspectDepth}
+					onChange={setInspectDepth}
 					startIcon={<Text variant="body-sm/normal">0</Text>}
 					step={1}
 					value={inspectDepth}
