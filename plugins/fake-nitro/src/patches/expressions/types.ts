@@ -103,6 +103,27 @@ export interface EmojiUtils {
 	}
 }
 
+declare enum StickerSendabilityEnum {
+	SENDABLE,
+	SENDABLE_WITH_PREMIUM,
+	NONSENDABLE,
+	SENDABLE_WITH_BOOSTED_GUILD,
+}
+
+export interface StickerSendability {
+	StickerSendability: typeof StickerSendabilityEnum
+	getStickerSendability(
+		sticker: BasicSticker,
+		user: unknown,
+		channel?: BasicChannel,
+	): StickerSendabilityEnum
+	isSendableSticker(
+		sticker: BasicSticker,
+		user: unknown,
+		channel?: BasicChannel,
+	): boolean
+}
+
 export interface EmojiConstants {
 	EmojiIntention: typeof EmojiIntention
 }

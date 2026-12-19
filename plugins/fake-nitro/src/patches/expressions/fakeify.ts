@@ -7,7 +7,7 @@ import { canActuallyUse, ProductCatalog } from '../..'
 import { promptNoPermissionsContinueAnyway } from '../../components/NoPermissionsAlert'
 import { promptUnsupportedStickerAlert as showUnsupportedStickerAlert } from '../../components/UnsupportedStickerAlert'
 import type { DiscordModules } from '@valenced/discord/types'
-import type { FC, MemoExoticComponent } from 'react'
+import type { MemoExoticComponent } from 'react'
 import type { FakeNitroPluginContext } from '../..'
 import type {
 	BasicChannel,
@@ -17,6 +17,7 @@ import type {
 	EmojiConstants,
 	EmojiPickerList,
 	EmojiUtils,
+	StickerSendability,
 } from './types'
 
 const EMBED_LINKS = 1n << 14n
@@ -111,27 +112,30 @@ function patchEmojiPicker({
 						)
 					},
 				),
-				getModuleWithImportedPath<{
-					default: FC<{ stickers: BasicSticker[] }>
-				}>(
-					'modules/stickers/native/StickerPickerListRow.tsx',
-					StickerPickerListRowModule => {
-						cleanup(
-							before(StickerPickerListRowModule, 'default', args => {
-								const [props] = args
-
-								props.stickers = props.stickers.map(sticker => ({
-									...sticker,
-									available: true,
-								}))
-
-								return args
-							}),
-						)
-					},
-				),
 			)
 		}),
+		getModuleWithImportedPath<StickerSendability>(
+			'modules/stickers/StickerSendability.tsx',
+			exports => {
+				const { SENDABLE, SENDABLE_WITH_PREMIUM, SENDABLE_WITH_BOOSTED_GUILD } =
+					exports.StickerSendability
+
+				cleanup(
+					instead(exports, 'getStickerSendability', (args, orig) => {
+						const sendability = orig(...args)
+						return sendability === SENDABLE_WITH_PREMIUM ||
+							sendability === SENDABLE_WITH_BOOSTED_GUILD
+							? SENDABLE
+							: sendability
+					}),
+					instead(
+						exports,
+						'isSendableSticker',
+						args => exports.getStickerSendability(...args) === SENDABLE,
+					),
+				)
+			},
+		),
 	)
 }
 
