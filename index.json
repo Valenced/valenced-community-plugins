@@ -748,7 +748,7 @@
       ],
       "icon": "SuperReactionIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -768,6 +768,19 @@
           "url": "https://community.valenced.app/pool/palmdevs.better-typing-indicators@1.0.1.zip",
           "sha256": "fb60fad51081a3c4debe30e5752079adf6929f104ea5970c0375923ce66ee1dd",
           "size": 14927,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/palmdevs.better-typing-indicators@1.0.2.zip",
+          "sha256": "a67cb0a51e0d238b02520bcaecd4311f3ef7bc2bc28f07303be38cc213082d7a",
+          "size": 14928,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -815,13 +828,26 @@
       ],
       "icon": "NitroWheelIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/palmdevs.fake-nitro@1.0.0.zip",
           "sha256": "e2e9a21f1f674b8ccd0888a2b14a3f471115d835d51b784dadc69f87dd2a134d",
           "size": 5662,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/palmdevs.fake-nitro@1.0.2.zip",
+          "sha256": "b1f256d06aca8e274c5563f1a19b9ef1a8996ffc55f3cd45084874df6a17642c",
+          "size": 5729,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -990,7 +1016,7 @@
       ],
       "icon": "ChatIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -1010,6 +1036,19 @@
           "url": "https://community.valenced.app/pool/palmdevs.message-link-preview@1.0.1.zip",
           "sha256": "a2622f33382c193eee6a880972e2b14ba569950a68809868c95d6bcc245a0cf4",
           "size": 33451,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/palmdevs.message-link-preview@1.0.2.zip",
+          "sha256": "25c22901e353866b64cf5ff318673d38b658d30bdca8ae53068281fa0984d6b9",
+          "size": 33420,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -1193,7 +1232,7 @@
       ],
       "icon": "ReactionIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -1213,6 +1252,19 @@
           "url": "https://community.valenced.app/pool/palmdevs.who-reacted@1.0.1.zip",
           "sha256": "66c2117adb15ba047def87e18f64c323b08feaf57d0e3ccba4efc5898c39f49e",
           "size": 28225,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/palmdevs.who-reacted@1.0.2.zip",
+          "sha256": "ac983b627c1957fcbf9dd986ad2c27adc0712a7a82d6bb8074ac2cf95773e3ba",
+          "size": 28217,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -1463,7 +1515,7 @@
       ],
       "icon": "WrenchIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -1507,6 +1559,27 @@
               "optional": true
             }
           }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/valenced.developer-kit@1.0.2.zip",
+          "sha256": "76982f731b32f1525d4ba2fa88b2feda16146cd5200d2ff438e2654ffc5e00af",
+          "size": 21963,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            },
+            "valenced.settings": {
+              "version": "*",
+              "optional": true
+            },
+            "valenced.api.hidden": {
+              "version": "*",
+              "optional": true
+            }
+          }
         }
       }
     },
@@ -1519,7 +1592,7 @@
       ],
       "icon": "PaintPaletteIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -1544,6 +1617,24 @@
           "url": "https://community.valenced.app/pool/valenced.settings.themes@1.0.1.zip",
           "sha256": "9664d4d1b524edd026220e00102757882b208706d45a4177329c05968c532a95",
           "size": 9466,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            },
+            "valenced.settings": {},
+            "valenced.api.themes": {
+              "version": ">=1 <2"
+            },
+            "valenced.settings.plugins": {}
+          }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/valenced.settings.themes@1.0.2.zip",
+          "sha256": "f70510adfaf59e5751497cdbc0ce8b64d7392678fb4384066c1714a4b86c28c0",
+          "size": 9456,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
