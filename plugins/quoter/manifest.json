@@ -1,0 +1,27 @@
+{
+	"format": 1,
+	"id": "hawkff.quoter",
+	"name": "Quoter",
+	"description": "Preview a local quote card from a plain text message. Export a PNG without sending anything to chat.",
+	"author": "hawkff (https://github.com/hawkff \"GitHub\")",
+	"icon": "QuoteIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": ">=358.15"
+		},
+		"dev.tralwdwd.action-sheet-patcher": {
+			"version": ">=1.0.0"
+		}
+	},
+	"dist": {
+		"script": "index.js",
+		"android": {
+			"path": "plugin.jar",
+			"class": "io.github.hawkff.valenced.quoter.Quoter"
+		}
+	}
+}
