@@ -1341,6 +1341,33 @@
         }
       }
     },
+    "purpleeyez.split-large-messages": {
+      "name": "Split Large Messages",
+      "description": "Automatically splits messages exceeding Discord's character limit into multiple messages.",
+      "author": "Purple_Ξye™ <646535537334812682> (https://github.com/Purple-EyeZ \"GitHub\")",
+      "contributors": [
+        "sunnie <406028027768733696>"
+      ],
+      "icon": "ChatIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/purpleeyez.split-large-messages@1.0.0.zip",
+          "sha256": "77d0dbbc905ccf2592c7f22b8f5fe7410ebc551c78192c92ec739efce3d16d33",
+          "size": 2166,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "purpleeyez.youbar-plus": {
       "name": "YouBar+",
       "description": "Add settings, DM and favorites buttons to the You Bar.",
