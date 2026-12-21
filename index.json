@@ -1580,7 +1580,7 @@
       ],
       "icon": "WrenchIcon",
       "channels": {
-        "latest": "1.0.3"
+        "latest": "1.1.0"
       },
       "versions": {
         "1.0.0": {
@@ -1650,6 +1650,27 @@
           "url": "https://community.valenced.app/pool/valenced.developer-kit@1.0.3.zip",
           "sha256": "f8239dd90fe4f69487ffc720ad8a979c5fa1b4464b4af07a1361059989be72a6",
           "size": 21961,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            },
+            "valenced.settings": {
+              "version": "*",
+              "optional": true
+            },
+            "valenced.api.hidden": {
+              "version": "*",
+              "optional": true
+            }
+          }
+        },
+        "1.1.0": {
+          "url": "https://community.valenced.app/pool/valenced.developer-kit@1.1.0.zip",
+          "sha256": "627f497abd65ca858fa2e93f9e2ef6255775b45c6bd68e1b8f5e0b1f2c57a28d",
+          "size": 21982,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
