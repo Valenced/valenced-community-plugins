@@ -20,6 +20,13 @@ export default plugin<{ jsonStorage: Settings }>({
 	start({ cleanup, jsonStorage, plugin }) {
 		stopped = false
 
+		let getLimit: (() => number) = () => {
+			plugin.reportError("Cannot find getMaxMessageLength")
+			plugin.disable()
+			// Fallback. We already signaled the plugin is broken, so this should be fine.
+			return 2000
+		}
+
 		cleanup(
 			() => {
 				stopped = true
@@ -32,6 +39,8 @@ export default plugin<{ jsonStorage: Settings }>({
 				mod => {
 					cleanup(
 						instead(mod, 'getMaxMessageLength', (_, orig) => {
+							getLimit = orig
+							
 							const stack = new Error().stack
 							return stack?.includes('chatInputValidateContentLength') ||
 								stack?.includes('chatInputCreateThread')
@@ -95,12 +104,6 @@ export default plugin<{ jsonStorage: Settings }>({
 	},
 	SettingsComponent,
 })
-
-function getLimit(): number {
-	return (Stores.UserStore as UserStore)?.getCurrentUser()?.premiumType === 2
-		? 4000
-		: 2000
-}
 
 async function waitCooldown(channelId: string) {
 	const channel = (Stores.ChannelStore as ChannelStore)?.getChannel(channelId)
