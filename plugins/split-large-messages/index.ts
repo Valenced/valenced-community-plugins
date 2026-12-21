@@ -37,6 +37,9 @@ export default plugin<{ jsonStorage: Settings }>({
 			getModules(
 				withProps<{ getMaxMessageLength(): number }>('getMaxMessageLength'),
 				mod => {
+					// Sends can come before Discord first asks for the limit.
+					const original = mod.getMaxMessageLength
+					getLimit = () => Reflect.apply(original, mod, [])
 					cleanup(
 						instead(mod, 'getMaxMessageLength', (_, orig) => {
 							getLimit = orig
