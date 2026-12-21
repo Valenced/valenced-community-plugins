@@ -7,7 +7,7 @@
 	"contributors": [
 		"nexpid <853550207039832084> (https://github.com/nexpid \"GitHub\")"
 	],
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
