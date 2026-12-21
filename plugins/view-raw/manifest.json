@@ -1,0 +1,23 @@
+{
+	"format": 1,
+	"id": "hawkff.view-raw",
+	"name": "View Raw",
+	"description": "Inspect a message’s text and metadata locally without exposing account fields.",
+	"author": "hawkff (https://github.com/hawkff \"GitHub\")",
+	"icon": "BugIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": ">=358.15"
+		},
+		"dev.tralwdwd.action-sheet-patcher": {
+			"version": ">=1.0.0"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
