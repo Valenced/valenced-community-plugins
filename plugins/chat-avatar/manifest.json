@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "hawkff.chat-avatar",
+	"name": "Chat Avatar",
+	"description": "Show your avatar beside the composer. Tap for your profile or hold to select an account.",
+	"author": "hawkff (https://github.com/hawkff \"GitHub\")",
+	"icon": "UserIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": ">=358.15"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
