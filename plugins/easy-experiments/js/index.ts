@@ -1,7 +1,7 @@
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { Platform } from 'react-native'
-import { patchAccounts, unpatchAccounts } from './experiments/account-switcher'
+import { patchAccounts } from './experiments/account-switcher'
 import SettingsComponent from './settings'
 import { DefaultSettings } from './shared'
 import type { PluginSettings } from './shared'
@@ -16,9 +16,22 @@ export default plugin<{ jsonStorage: PluginSettings }>({
 	async start({ cleanup, jsonStorage, decorate }) {
 		const settings = { ...DefaultSettings, ...jsonStorage.cache }
 
-		if (settings.accountSwitcher) patchAccounts()
-		applyExperiments(settings)
-		cleanup(jsonStorage.subscribe(applyExperiments))
+		let unpatchAccounts: (() => void) | undefined
+		const apply = (update: Partial<PluginSettings>) => {
+			Object.assign(settings, update)
+
+			if ('accountSwitcher' in update || 'accountSwitcherNotifs' in update) {
+				unpatchAccounts?.()
+				unpatchAccounts = settings.accountSwitcher
+					? patchAccounts(settings.accountSwitcherNotifs)
+					: undefined
+			}
+
+			applyExperiments(update)
+		}
+
+		apply(settings)
+		cleanup(jsonStorage.subscribe(apply), () => unpatchAccounts?.())
 
 		decorate(target => {
 			target.api.unscoped.experiments = experimentLib
@@ -26,7 +39,6 @@ export default plugin<{ jsonStorage: PluginSettings }>({
 	},
 
 	async stop() {
-		unpatchAccounts()
 		applyExperiments({
 			animatedKeyboard: false,
 			reactCompiler: false,
