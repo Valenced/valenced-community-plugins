@@ -1,19 +1,16 @@
 import { getModules } from '@valenced/modules/finders'
 import { createFilterGenerator } from '@valenced/modules/finders/filters'
 import { after, instead } from '@valenced/patcher'
-import { useEffect } from 'react'
 import { Pressable } from 'react-native'
 import { SizeTagWrapper } from './components'
 import type {
-	Filter,
-	FilterGenerator,
-	FilterScopes,
+    Filter,
+    FilterGenerator,
+    FilterScopes,
 } from '@valenced/modules/finders/filters'
 import type { InsteadHook } from '@valenced/patcher/types'
 import type { FC, MemoExoticComponent, ReactElement, ReactNode } from 'react'
 import type { PressableProps } from 'react-native'
-
-let stopped = false
 
 export default plugin({
 	start({ cleanup, plugin }) {
@@ -47,42 +44,33 @@ export default plugin({
 			getModules(
 				withMemoizedExoticComponent('MediaKeyboardItem'),
 				MediaKeyboardItem => {
-					// No cleanup here to not break rules of hooks after stopping the plugin
-					after(MediaKeyboardItem, 'type', node_ => {
-						const cleanups: Array<() => void> = []
+					cleanup(
+						after(MediaKeyboardItem, 'type', node_ => {
+							const node = node_ as ReactElement<{ children?: ReactNode }>
+							if (node.props.children == null) return node
 
-						// Cleanup once the sheet (and by extension, these items) is unmounted
-						useEffect(() => {
-							return () => {
-								for (const cleanup of cleanups) cleanup()
+							const children = Array.isArray(node.props.children)
+								? node.props.children
+								: [node.props.children]
+
+							for (const child of children) {
+								if (child?.type?.name === 'MediaKeyboardImage') {
+									cleanup(
+										instead(
+											child as MediaKeyboardImageElement,
+											'type',
+											mkiPatch,
+										),
+									)
+								}
 							}
-						})
 
-						if (stopped) return node_
-
-						const node = node_ as ReactElement<{ children?: ReactNode }>
-						if (node.props.children == null) return node
-
-						const children = Array.isArray(node.props.children)
-							? node.props.children
-							: [node.props.children]
-
-						for (const child of children) {
-							if (child?.type?.name === 'MediaKeyboardImage') {
-								cleanups.push(
-									instead(child as MediaKeyboardImageElement, 'type', mkiPatch),
-								)
-							}
-						}
-
-						return node
-					})
+							return node
+						}),
+					)
 				},
 			),
 		)
-	},
-	stop() {
-		stopped = true
 	},
 })
 
