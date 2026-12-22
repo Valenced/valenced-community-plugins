@@ -89,6 +89,8 @@ function logOf({ id, channel_id }: MessageRecord) {
 
 function shouldLog(record: MessageRecord, settings: Settings) {
 	if (settings.ignoreBots && record.author.bot) return false
+	if (settings.ignoredUsers.split(/\D+/).includes(record.author.id))
+		return false
 	return (
 		!settings.ignoreSelf || record.author.id !== AuthenticationStore().getId()
 	)

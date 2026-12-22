@@ -8,7 +8,7 @@
 		"hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
 	],
 	"icon": "ChatXIcon",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
