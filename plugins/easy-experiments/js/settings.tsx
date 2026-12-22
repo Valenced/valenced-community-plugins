@@ -44,7 +44,7 @@ export default function Settings({
 					<TableSwitchRow
 						icon={<TableRowAssetIcon name="BellIcon" />}
 						label="Account Switcher Notifications"
-						subLabel="Notifications from other plugins"
+						subLabel="Get notifications from your other accounts"
 						value={accountSwitcherNotifs}
 						onValueChange={(enabled: boolean) =>
 							storage.set({ accountSwitcherNotifs: enabled })

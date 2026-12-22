@@ -3,33 +3,32 @@ import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { after } from '@valenced/patcher'
 
-const patches: (() => void)[] = []
-let multiAccountStore: object | undefined
-let multiAccounts: any
+const NotificationsKey = 'canUseMultiAccountNotifications'
 
 // this isnt really an experiment since they removed it
-export function patchAccounts() {
-	getModules(withProps('getCanUseMultiAccountMobile'), exports => {
-		multiAccounts = exports
-		patches.push(
-			after(multiAccounts, 'getCanUseMultiAccountMobile', () => true),
-		)
-	})
+export function patchAccounts(notifications: boolean) {
+	const patches: (() => void)[] = []
 
-	getStore('MultiAccountStore', store => {
-		multiAccountStore = store
-		Object.defineProperty(store, 'canUseMultiAccountNotifications', {
-			get: () => true,
-			configurable: true,
-		})
-	})
-}
+	patches.push(
+		getModules(withProps('getCanUseMultiAccountMobile'), exports => {
+			patches.push(after(exports, 'getCanUseMultiAccountMobile', () => true))
+		}),
+	)
 
-export function unpatchAccounts() {
-	for (const unpatch of patches) unpatch()
-	if (multiAccountStore) {
-		;(
-			multiAccountStore as Record<string, unknown>
-		).canUseMultiAccountNotifications = undefined
+	patches.push(
+		getStore('MultiAccountStore', store => {
+			// Discord's getter, on the prototype, is true whenever the switcher is on
+			Object.defineProperty(store, NotificationsKey, {
+				get: () => notifications,
+				configurable: true,
+			})
+			patches.push(() => {
+				Reflect.deleteProperty(store, NotificationsKey)
+			})
+		}),
+	)
+
+	return () => {
+		for (const unpatch of patches) unpatch()
 	}
 }
