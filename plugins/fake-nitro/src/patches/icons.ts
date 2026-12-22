@@ -36,7 +36,7 @@ async function patchAppIconUtils(
 	{
 		cleanup,
 		unscoped: {
-			patcher: { after, instead },
+			patcher: { after },
 		},
 	}: FakeNitroPluginContext,
 ) {
@@ -45,7 +45,7 @@ async function patchAppIconUtils(
 	}
 
 	cleanup(
-		instead(AppIconUtils, 'getIcons', icons => {
+		after(AppIconUtils, 'getIcons', icons => {
 			setFlags(icons)
 			return icons
 		}),
