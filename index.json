@@ -1891,15 +1891,28 @@
       "contributors": [
         "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")"
       ],
-      "icon": "AwardIcon",
+      "icon": "BadgeIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/wolfie.global-badges@1.0.0.zip",
           "sha256": "d1e0a13cf06b5cdcd9521d2539e0428120f3582195c64e79a36e5aea1e49d0dc",
           "size": 4351,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=351.1"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/wolfie.global-badges@1.0.1.zip",
+          "sha256": "729a31d21f5d16a0a1053b1d201bb955fa7857449e3990e6686ec4a36b5c27d2",
+          "size": 4337,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
