@@ -1,15 +1,24 @@
 import { onFluxEventDispatched } from '@valenced/discord/flux'
 import { Clipboard } from '@valenced/externals/react-native-clipboard'
 import { getModules } from '@valenced/modules/finders'
-import { withName } from '@valenced/modules/finders/filters'
-import { instead } from '@valenced/patcher'
+import { withProps } from '@valenced/modules/finders/filters'
+import { before, instead } from '@valenced/patcher'
 import SettingsComponent from './settings'
 import { DefaultSettings } from './shared'
 import type { Settings } from './shared'
 
-interface MessagesModule {
-	sendMessage: (...args: unknown[]) => unknown
-	editMessage: (...args: unknown[]) => unknown
+interface MessageActionCreators {
+	sendMessage(
+		channelId: string,
+		message: { content?: unknown },
+		...rest: unknown[]
+	): unknown
+	editMessage(
+		channelId: string,
+		messageId: string,
+		message: { content?: unknown },
+		...rest: unknown[]
+	): unknown
 }
 
 // Tracking parameter patterns from ClearURLs Rules (globalRules + referralMarketing)
@@ -67,24 +76,39 @@ const TRACKING_PARAMS = [
 	'referrer',
 ]
 
-const TRACKING_RE = new RegExp(
-	`([?&])(${TRACKING_PARAMS.join('|')})=[^&\\s#]*`,
-	'gi',
-)
-const TRAILING_QS = /[?&](?=\s|$)/
+const TRACKING_RE = new RegExp(`^(?:${TRACKING_PARAMS.join('|')})=`, 'i')
 
-function cleanUrl(text: string) {
-	return text
-		.replace(TRACKING_RE, '$1')
-		.replace(/([?&])+/g, m => m[0])
-		.replace(/&(?=#)/g, '')
-		.replace(TRAILING_QS, '')
-		.replace(/\?#/, '#')
+// Share links from these carry the sharer's ID in `si`
+const SHARE_ID_URL_RE =
+	/^https?:\/\/(?:(?:www\.|m\.|music\.)?youtube\.com|youtu\.be|open\.spotify\.com)\//i
+
+// The query ends at Markdown and quote characters, or a comma before another URL.
+// Balanced brackets and a single | are part of it.
+const URL_QUERY_RE =
+	/(https?:\/\/(?:(?!https?:\/\/)[^\s<>?])*)\?((?:(?!,https?:\/\/)(?:[^\s<>#()[\]`|"]|\([^\s<>#()]*\)|\[[^\s<>#[\]]*\]|\|(?!\|)))+)/gi
+
+function cleanUrls(text: string) {
+	return text.replace(URL_QUERY_RE, (url, base, query, offset) => {
+		// Punctuation after the URL belongs to the message.
+		// Values can end with _, so it only counts if there's one before the URL too.
+		const end = query.match(
+			text[offset - 1] === '_' ? /[.,!?:;'*~_]*$/ : /[.,!?:;'*~]*$/,
+		)[0]
+		const params = query.slice(0, query.length - end.length).split('&')
+		const isShareUrl = SHARE_ID_URL_RE.test(url)
+		const kept = params.filter(
+			(param: string) =>
+				!TRACKING_RE.test(param) && !(isShareUrl && param.startsWith('si=')),
+		)
+
+		if (kept.length === params.length) return url
+		return base + (kept.length ? `?${kept.join('&')}` : '') + end
+	})
 }
 
 function cleanString(value: unknown) {
 	if (typeof value === 'string' && value.includes('http')) {
-		return cleanUrl(value)
+		return cleanUrls(value)
 	}
 	return value
 }
@@ -118,35 +142,29 @@ export default plugin<{ jsonStorage: Settings }>({
 			}),
 		)
 
+		const cleanMessage = (message: { content?: unknown }) =>
+			jsonStorage.cache?.enabled &&
+			jsonStorage.cache?.cleanOnCopy &&
+			message?.content
+				? { ...message, content: cleanString(message.content) }
+				: message
+
 		cleanup(
 			getModules(
-				withName<MessagesModule>('Messages'),
-				mod => {
-					const module = mod as { default: MessagesModule }
+				// actions/MessageActionCreators.tsx
+				withProps<MessageActionCreators>('sendMessage', 'editMessage'),
+				MessageActionCreators => {
 					cleanup(
-						instead(module.default, 'sendMessage', (args, orig) => {
-							if (
-								jsonStorage.cache?.enabled &&
-								jsonStorage.cache?.cleanOnCopy &&
-								typeof args[1] === 'string'
-							)
-								args[1] = cleanString(args[1])
-							return orig(...args)
+						before(MessageActionCreators, 'sendMessage', args => {
+							args[1] = cleanMessage(args[1])
+							return args
 						}),
-					)
-					cleanup(
-						instead(module.default, 'editMessage', (args, orig) => {
-							if (
-								jsonStorage.cache?.enabled &&
-								jsonStorage.cache?.cleanOnCopy &&
-								typeof args[2] === 'string'
-							)
-								args[2] = cleanString(args[2])
-							return orig(...args)
+						before(MessageActionCreators, 'editMessage', args => {
+							args[2] = cleanMessage(args[2])
+							return args
 						}),
 					)
 				},
-				{ returnNamespace: true },
 			),
 		)
 	},
