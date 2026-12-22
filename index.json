@@ -564,6 +564,33 @@
         }
       }
     },
+    "hawkff.view-raw": {
+      "name": "View Raw",
+      "description": "Inspect a message’s text and metadata locally without exposing account fields.",
+      "author": "hawkff (https://github.com/hawkff \"GitHub\")",
+      "icon": "BugIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/hawkff.view-raw@1.0.0.zip",
+          "sha256": "c40f55615124868f6eb6a3d46a979d0abb74c72d16854894f188f1d3b170df0f",
+          "size": 1570,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            },
+            "dev.tralwdwd.action-sheet-patcher": {
+              "version": ">=1.0.0"
+            }
+          }
+        }
+      }
+    },
     "k1ngop.anonymous-file-names": {
       "name": "Anonymous File Names",
       "description": "Randomizes file names before you upload them.",
