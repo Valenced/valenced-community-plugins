@@ -1871,6 +1871,33 @@
         }
       }
     },
+    "valenced.themes.system": {
+      "name": "System Packs",
+      "description": "Use system font and emojis with Discord.",
+      "author": "Valenced (https://discord.com/invite/dtBTQHYSx4 \"Support Server\")",
+      "icon": "LaptopPhoneIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/valenced.themes.system@1.0.0.zip",
+          "sha256": "ce616b41d71575b34b6c597cecfff9170fa43cb83e58da6d64e97cd51676957c",
+          "size": 371,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "wolfie.add-attachments": {
       "name": "Add Attachments",
       "description": "Add, view, and remove attachments when editing messages.",
