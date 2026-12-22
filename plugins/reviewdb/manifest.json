@@ -1,0 +1,21 @@
+{
+	"format": 1,
+	"id": "dev.cocobo1.reviewdb",
+	"name": "ReviewDB",
+	"description": "Display and post reviews on user profiles.",
+	"author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
+	"contributors": ["John <780819226839220265>", "maisy <257109471589957632>"],
+	"icon": "ChatIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": ">=358.15 <360.15"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
