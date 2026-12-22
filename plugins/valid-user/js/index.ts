@@ -87,27 +87,27 @@ let profileSheet: ProfileSheet | undefined
 let http: Http | undefined
 
 function findProfileSheet() {
-	const named = withName<ProfileSheet>('showUserProfileActionSheet')
 	const { ordered, relative } = withDependencies
+	const [, RelationshipStoreId] = lookupModule(
+		withStoreName('RelationshipStore'),
+	)
 	const [, UserStoreId] = lookupModule(withStoreName('UserStore'))
 
-	const [exact] = lookupModule(
-		named.and(
+	const [sheet] = lookupModule(
+		withName<ProfileSheet>('showUserProfileActionSheet').and(
 			withDependencies(
 				ordered([
+					relative(1),
+					RelationshipStoreId,
 					LoggerModuleId,
 					UserStoreId,
-					relative(1),
-					relative(2),
-					relative(3),
 					ImportTrackerModuleId,
 				]),
 			),
 		),
 	)
 
-	// the exact match depends on Discord's module layout, the name alone is the fallback
-	return exact ?? lookupModule(named)[0]
+	return sheet
 }
 
 function isNoAccessAlert(
