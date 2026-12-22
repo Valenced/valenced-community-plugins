@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "valenced.themes.system",
+	"name": "System Packs",
+	"description": "Use system font and emojis with Discord.",
+	"author": "Valenced (https://discord.com/invite/dtBTQHYSx4 \"Support Server\")",
+	"icon": "LaptopPhoneIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		},
+		"valenced.api.themes": {
+			"version": "*"
+		}
+	}
+}

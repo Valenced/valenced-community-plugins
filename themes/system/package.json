@@ -1,0 +1,6 @@
+{
+	"name": "@valenced/system-themes",
+	"devDependencies": {
+		"@valenced/themes-api": "workspace:*"
+	}
+}

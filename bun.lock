@@ -81,6 +81,12 @@
         "@valenced/themes-api": "workspace:*",
       },
     },
+    "themes/system": {
+      "name": "@valenced/system-themes",
+      "devDependencies": {
+        "@valenced/themes-api": "workspace:*",
+      },
+    },
   },
   "trustedDependencies": [
     "@valenced/plugin-cli",
@@ -492,6 +498,8 @@
     "@valenced/plugin-cli": ["@valenced/plugin-cli@github:Valenced/valenced-plugin-cli#1ba7768", { "dependencies": { "@swc/core": "^1.16.2", "fflate": "^0.8.3", "rolldown": "^1.2.7", "typescript": "^7.0.2" }, "peerDependencies": { "@valenced/types": "git+https://github.com/Valenced/valenced-types.git" }, "hasInstallScript": true, "bin": { "valenced-plugin": "bin/valenced-plugin.js" } }, "Valenced-valenced-plugin-cli-1ba7768", "sha512-b2f5ZvEpB4LxDSBMdCkYEvS+3LLH+PzMPJrlwa5O1LlIaivHWFpRJpxL2vpBw643cd/F3UGbkHYRyopzvVnaNw=="],
 
     "@valenced/shiki-codeblocks": ["@valenced/shiki-codeblocks@workspace:plugins/shiki-codeblocks"],
+
+    "@valenced/system-themes": ["@valenced/system-themes@workspace:themes/system"],
 
     "@valenced/themes-api": ["@valenced/themes-api@workspace:plugins/api.themes"],
 
