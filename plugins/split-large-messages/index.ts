@@ -37,10 +37,10 @@ export default plugin<{ jsonStorage: Settings }>({
 			getModules(
 				withProps<{ getMaxMessageLength(): number }>('getMaxMessageLength'),
 				mod => {
+					const original = mod.getMaxMessageLength
+					getLimit = () => Reflect.apply(original, mod, [])
 					cleanup(
 						instead(mod, 'getMaxMessageLength', (_, orig) => {
-							getLimit = orig
-							
 							const stack = new Error().stack
 							return stack?.includes('chatInputValidateContentLength') ||
 								stack?.includes('chatInputCreateThread')
