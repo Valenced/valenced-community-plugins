@@ -23,7 +23,7 @@ export default function EvalJSSettingScreen() {
 	const code = useRef('')
 	const [result, setResult] = useState('')
 	const [awaitResult, setAwaitResult] = useState(true)
-    const [loading, setLoading] = useState(false)
+	const [loading, setLoading] = useState(false)
 	const [showHidden, setShowHidden] = useState(true)
 	const [inspectDepth, setInspectDepth] = useState(3)
 	const [wordWrap, setWordWrap] = useState(true)
@@ -96,7 +96,7 @@ export default function EvalJSSettingScreen() {
 						const key = `_${Math.random().toString(36).substring(2, 15)}`
 
 						try {
-                            setLoading(true)
+							setLoading(true)
 							if (!api) {
 								setResult(
 									'<Valenced API not available, snippet will be run without it...>',
@@ -124,10 +124,10 @@ export default function EvalJSSettingScreen() {
 						} catch (e) {
 							setResult(getErrorStack(e))
 						} finally {
-                            setLoading(false);
-                        }
+							setLoading(false)
+						}
 					}}
-                    loading={loading}
+					loading={loading}
 					text="Evaluate"
 					variant="primary"
 				/>

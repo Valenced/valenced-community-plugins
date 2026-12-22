@@ -4,11 +4,7 @@ import type { StyleProp, ViewStyle } from 'react-native'
 export type ToastPosition = 'top' | 'bottom'
 export type ToastIconSide = 'left' | 'right'
 export type ToastVariant =
-	| 'default'
-	| 'success'
-	| 'critical'
-	| 'warning'
-	| 'info'
+	'default' | 'success' | 'critical' | 'warning' | 'info'
 export type ToastDurationMode = 'toast' | 'default' | 'override'
 
 export type ToastTextVariant = string

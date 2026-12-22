@@ -20,8 +20,8 @@ export default plugin<{ jsonStorage: Settings }>({
 	start({ cleanup, jsonStorage, plugin }) {
 		stopped = false
 
-		let getLimit: (() => number) = () => {
-			plugin.reportError("Cannot find getMaxMessageLength")
+		let getLimit: () => number = () => {
+			plugin.reportError('Cannot find getMaxMessageLength')
 			plugin.disable()
 			// Fallback. We already signaled the plugin is broken, so this should be fine.
 			return 2000
