@@ -564,6 +564,30 @@
         }
       }
     },
+    "hawkff.picture-links": {
+      "name": "Picture Links",
+      "description": "Open avatars, profile banners and server icons in a larger viewer.",
+      "author": "hawkff (https://github.com/hawkff \"GitHub\")",
+      "icon": "ImageIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/hawkff.picture-links@1.0.0.zip",
+          "sha256": "46cc38776d46ef42329f6eaffc3937153f4242ffecd5990f33c16b00ce8437a4",
+          "size": 1681,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        }
+      }
+    },
     "hawkff.view-raw": {
       "name": "View Raw",
       "description": "Inspect a message’s text and metadata locally without exposing account fields.",
