@@ -177,6 +177,34 @@
         }
       }
     },
+    "dev.cocobo1.decor": {
+      "name": "Decor",
+      "description": "Create and use your own custom avatar decorations, or pick your favorite from the presets.",
+      "author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
+      "contributors": [
+        "Bwlok <501827585806827520>",
+        "Fiery <890228870559698955>"
+      ],
+      "icon": "ReactionIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/dev.cocobo1.decor@1.0.0.zip",
+          "sha256": "9e8d861e136eb35c07c8bc3c7d3798825f735ee8207a720f9cae0d584b205fda",
+          "size": 7475,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "dev.cocobo1.easy-experiments": {
       "name": "Easy Experiments",
       "description": "Easily use hidden discord features such as the account-switcher!",
@@ -311,6 +339,34 @@
             },
             "dev.cocobo1.command-lib": {
               "version": ">=2 <3"
+            }
+          }
+        }
+      }
+    },
+    "dev.cocobo1.reviewdb": {
+      "name": "ReviewDB",
+      "description": "Display and post reviews on user profiles.",
+      "author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
+      "contributors": [
+        "John <780819226839220265>",
+        "maisy <257109471589957632>"
+      ],
+      "icon": "ChatIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/dev.cocobo1.reviewdb@1.0.0.zip",
+          "sha256": "9e1dc3a7f2ac0a256da4a0abb80cbaa43d99256b3626942740b6b59896b4f024",
+          "size": 6029,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15 <360.15"
             }
           }
         }
