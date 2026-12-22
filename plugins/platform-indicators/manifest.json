@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "hawkff.platform-indicators",
+	"name": "Platform Indicators",
+	"description": "Shows which platforms someone is active on, in profiles, member lists and DMs.",
+	"author": "hawkff (https://github.com/hawkff \"GitHub\")",
+	"icon": "MobilePhoneIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": ">=358.15"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
