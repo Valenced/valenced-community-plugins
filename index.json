@@ -724,13 +724,26 @@
       "author": "k1ng_op <641266820187160576> (https://github.com/k1ng0p \"GitHub\")",
       "icon": "AtIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/k1ngop.valid-user@1.0.0.zip",
           "sha256": "1a0effc927caf111bc08aa8f1063de7be632de5d8c61951d5029bebea3e349c3",
           "size": 1687,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/k1ngop.valid-user@1.0.1.zip",
+          "sha256": "924497aa0fd2a8b55978aa4123e7e029124d4ce192c97d56ccce1a029dca8882",
+          "size": 1685,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
