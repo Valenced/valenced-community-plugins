@@ -1,0 +1,21 @@
+{
+	"format": 1,
+	"id": "dev.cocobo1.decor",
+	"name": "Decor",
+	"description": "Create and use your own custom avatar decorations, or pick your favorite from the presets.",
+	"author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
+	"contributors": ["Bwlok <501827585806827520>", "Fiery <890228870559698955>"],
+	"icon": "ReactionIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
