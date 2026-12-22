@@ -1350,13 +1350,26 @@
       ],
       "icon": "ChatIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/purpleeyez.split-large-messages@1.0.0.zip",
           "sha256": "77d0dbbc905ccf2592c7f22b8f5fe7410ebc551c78192c92ec739efce3d16d33",
           "size": 2166,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/purpleeyez.split-large-messages@1.0.1.zip",
+          "sha256": "cd822f6e8d2fae9c31bea09cdb181a2719271406eef63904ea4301eb0c130c78",
+          "size": 2191,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
