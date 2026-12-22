@@ -1022,6 +1022,33 @@
         }
       }
     },
+    "palmdevs.material-you": {
+      "name": "Material You",
+      "description": "Colors Discord with Material You, from your wallpaper or a color you pick.",
+      "author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
+      "icon": "PaintPaletteIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/palmdevs.material-you@1.0.0.zip",
+          "sha256": "5a4b1306ce5d5027415c8272ec0a1610662165ae601662e2dd9c113594dd4a40",
+          "size": 35545,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "palmdevs.mention-avatars": {
       "name": "Mention Avatars",
       "description": "Avatars in user mentions, role icons in role mentions, and group icons in group DM links.",
