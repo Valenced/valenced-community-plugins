@@ -276,7 +276,7 @@ export function setupBadgeViewer(
 			...props,
 			badges: Array.isArray(props.badges)
 				? ordered(
-						store.addBadges(props.badges, props.userId),
+						store.addBadges(props.badges, props.userId, true),
 						props.userId,
 						'id',
 					)
