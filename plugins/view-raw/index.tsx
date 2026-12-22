@@ -15,7 +15,7 @@ function MessageDetails({ json }: { json: string }) {
 			scrollable
 			header={<BottomSheetTitleHeader title="Message JSON" />}
 		>
-			<Stack spacing={16}>
+			<Stack spacing={16} style={{ paddingHorizontal: 16 }}>
 				<Button
 					text="Copy JSON"
 					variant="secondary"
