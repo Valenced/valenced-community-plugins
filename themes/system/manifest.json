@@ -5,7 +5,7 @@
 	"description": "Use system font and emojis with Discord.",
 	"author": "Valenced (https://discord.com/invite/dtBTQHYSx4 \"Support Server\")",
 	"icon": "LaptopPhoneIcon",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
@@ -16,5 +16,8 @@
 		"valenced.api.themes": {
 			"version": "*"
 		}
+	},
+	"dist": {
+		"script": "index.js"
 	}
 }
