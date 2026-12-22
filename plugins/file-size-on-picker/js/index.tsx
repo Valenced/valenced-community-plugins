@@ -13,10 +13,13 @@ import type { InsteadHook } from '@valenced/patcher/types'
 import type { FC, MemoExoticComponent, ReactElement, ReactNode } from 'react'
 import type { PressableProps } from 'react-native'
 
-let stopped = false
-
 export default plugin({
 	start({ cleanup, plugin }) {
+		let stopped = false
+		cleanup(() => {
+			stopped = true
+		})
+
 		// Patches the MediaKeyboardImage component to wrap its children in a SizeTagWrapper if we have a URI
 		const mkiPatch: InsteadHook<MediaKeyboardImageElement['type']> = (
 			args,
@@ -80,9 +83,6 @@ export default plugin({
 				},
 			),
 		)
-	},
-	stop() {
-		stopped = true
 	},
 })
 
