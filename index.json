@@ -1877,13 +1877,29 @@
       "author": "Valenced (https://discord.com/invite/dtBTQHYSx4 \"Support Server\")",
       "icon": "LaptopPhoneIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/valenced.themes.system@1.0.0.zip",
           "sha256": "ce616b41d71575b34b6c597cecfff9170fa43cb83e58da6d64e97cd51676957c",
           "size": 371,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.api.themes": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/valenced.themes.system@1.0.1.zip",
+          "sha256": "009b31b59a2cce009a5687be945b5ed101bc5e9e985d913a725d6efe4b946f5d",
+          "size": 743,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
