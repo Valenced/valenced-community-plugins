@@ -9,7 +9,7 @@ export default function themes({
 			common: {
 				flux: { Dispatcher },
 			},
-			flux: { onFluxEventDispatched },
+			flux: { getStore, onFluxEventDispatched },
 		},
 		modules: {
 			finders: {
@@ -21,21 +21,46 @@ export default function themes({
 	},
 }: FakeNitroPluginContext) {
 	cleanup(
+		// The picker locks Nitro themes while this is true
+		getStore('ClientThemesBackgroundStore', store => {
+			Object.defineProperty(store, 'isPreview', {
+				get: () => false,
+				configurable: true,
+			})
+			cleanup(() => {
+				Reflect.deleteProperty(store, 'isPreview')
+			})
+		}),
+		// Discord doesn't keep Nitro themes without Nitro, so set it again after connecting
+		onFluxEventDispatched('CONNECTION_OPEN', e => {
+			const preset = storage.cache?.themes?.preset
+
+			if (
+				typeof preset === 'number' &&
+				!canActuallyUse(ProductCatalog.CLIENT_THEMES)
+			)
+				setTimeout(() => {
+					Dispatcher.dispatch({
+						type: 'UPDATE_BACKGROUND_GRADIENT_PRESET',
+						presetId: preset,
+					})
+				})
+
+			return e
+		}),
 		// modules/client_themes/ClientThemesBackgroundActionCreators.tsx
 		getModules(
 			withProps<{
-				updateMobilePendingThemeIndex(index: number): void
+				resetBackgroundGradientPreset(): void
 				updateBackgroundGradientPreset(preset: number): void
 			}>('updateBackgroundGradientPreset'),
 			ClientThemesBackgroundActionCreators => {
 				cleanup(
 					before(
 						ClientThemesBackgroundActionCreators,
-						'updateMobilePendingThemeIndex',
+						'resetBackgroundGradientPreset',
 						args => {
-							if (isNonGradientThemeIndex(args[0]))
-								storage.set({ themes: { preset: false } })
-
+							storage.set({ themes: { preset: false } })
 							return args
 						},
 					),
@@ -96,9 +121,4 @@ export default function themes({
 			return e
 		}),
 	)
-}
-
-function isNonGradientThemeIndex(index: number) {
-	// [Light, Dark, Midnight, Auto, (...custom themes)]
-	return index < 4
 }
