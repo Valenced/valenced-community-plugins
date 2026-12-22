@@ -98,6 +98,6 @@ This repository comes **pre-installed with Valenced**. If you want to use these 
 | [Google Sans Flex](themes/google-sans-flex) | Replaces Discord's gg sans with Google Sans Flex. | Palm <629368283354628116> (https://github.com/sponsors/PalmDevs "Donations") (https://palmdevs.me "Website") (https://github.com/PalmDevs "GitHub") | 1.0.0 |
 | [Material You](themes/material-you) | Colors Discord with Material You, from your wallpaper or a color you pick. | Palm <629368283354628116> (https://github.com/sponsors/PalmDevs "Donations") (https://palmdevs.me "Website") (https://github.com/PalmDevs "GitHub") | 1.0.0 |
 | [ShapeCord](themes/shapecord) | Customizes Discord's UI with circles or squares | cocobo1 <767650984175992833> (https://cocobo1.dev "Website") (https://github.com/c0c0b01 "GitHub") (https://github.com/sponsors/c0c0b01 "Donate") | 1.0.0 |
-| [System Packs](themes/system) | Use system font and emojis with Discord. | Valenced (https://discord.com/invite/dtBTQHYSx4 "Support Server") | 1.0.0 |
+| [System Packs](themes/system) | Use system font and emojis with Discord. | Valenced (https://discord.com/invite/dtBTQHYSx4 "Support Server") | 1.0.1 |
 
 <!-- THEMES_TABLE_END -->
