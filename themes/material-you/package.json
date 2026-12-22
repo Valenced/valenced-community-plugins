@@ -1,0 +1,9 @@
+{
+	"name": "@palmdevs/valenced-material-you-plugin",
+	"devDependencies": {
+		"@valenced/themes-api": "workspace:*"
+	},
+	"dependencies": {
+		"@material/material-color-utilities": "^0.4.0"
+	}
+}

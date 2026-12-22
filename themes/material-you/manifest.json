@@ -1,0 +1,27 @@
+{
+	"format": 1,
+	"id": "palmdevs.material-you",
+	"name": "Material You",
+	"description": "Colors Discord with Material You, from your wallpaper or a color you pick.",
+	"author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
+	"icon": "PaintPaletteIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		},
+		"valenced.api.themes": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js",
+		"android": {
+			"path": "plugin.jar",
+			"class": "me.palmdevs.valenced.materialyou.MaterialYou"
+		}
+	}
+}
