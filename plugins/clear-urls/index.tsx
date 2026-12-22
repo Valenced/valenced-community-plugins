@@ -92,7 +92,7 @@ function cleanUrls(text: string) {
 		// Punctuation after the URL belongs to the message.
 		// Values can end with _, so it only counts if there's one before the URL too.
 		const end = query.match(
-			text[offset - 1] === '_' ? /[.,!?:;'*~_]*$/ : /[.,!?:;'*~]*$/,
+			text[offset - 1] === '_' ? /[.,!?:;'*~”’_]*$/ : /[.,!?:;'*~”’]*$/,
 		)[0]
 		const params = query.slice(0, query.length - end.length).split('&')
 		const isShareUrl = SHARE_ID_URL_RE.test(url)
