@@ -918,7 +918,7 @@
       ],
       "icon": "NitroWheelIcon",
       "channels": {
-        "latest": "1.0.3"
+        "latest": "1.0.4"
       },
       "versions": {
         "1.0.0": {
@@ -951,6 +951,19 @@
           "url": "https://community.valenced.app/pool/palmdevs.fake-nitro@1.0.3.zip",
           "sha256": "89f75f9d199631d06de064d42e4df8a853bdfebd1d4663251db9985e1ed64a0a",
           "size": 5727,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.4": {
+          "url": "https://community.valenced.app/pool/palmdevs.fake-nitro@1.0.4.zip",
+          "sha256": "33af173c264eff78962b3b29e395602108f59b7d4a2010f608f674cc536c0371",
+          "size": 5803,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
