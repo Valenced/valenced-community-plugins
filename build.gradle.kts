@@ -382,6 +382,7 @@ configure(subprojects.filter { project -> pluginRoots.any { project.path.startsW
                         "-o", out.absolutePath,
                         *objects.map(File::getAbsolutePath).toTypedArray(),
                         "-framework", "Foundation", "-framework", "UIKit",
+                        "-framework", "CoreGraphics", "-framework", "CoreText",
                         "-lhooker", "-lblackjack",
                     )
                 }

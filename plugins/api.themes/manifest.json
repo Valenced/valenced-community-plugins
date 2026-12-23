@@ -11,7 +11,7 @@
 		"hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
 	],
 	"icon": "PaintPaletteIcon",
-	"version": "1.0.2",
+	"version": "1.1.0",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
@@ -25,6 +25,9 @@
 		"android": {
 			"path": "plugin.jar",
 			"class": "app.valenced.themes.ThemesPlugin"
+		},
+		"ios": {
+			"path": "plugin.dylib"
 		}
 	}
 }
