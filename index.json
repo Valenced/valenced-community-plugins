@@ -1731,7 +1731,7 @@
     "valenced.api.themes": {
       "name": "Themes API",
       "description": "Lets theme plugins provide color themes, font packs, icon packs, and emoji packs.",
-      "author": "Valenced",
+      "author": "Valenced (https://discord.com/invite/dtBTQHYSx4 \"Support Server\")",
       "contributors": [
         "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
         "Ushie <399862294143696897> (https://github.com/Ushie \"GitHub\")",
@@ -1740,7 +1740,7 @@
       ],
       "icon": "PaintPaletteIcon",
       "channels": {
-        "latest": "1.0.2"
+        "latest": "1.1.0"
       },
       "versions": {
         "1.0.0": {
@@ -1773,6 +1773,19 @@
           "url": "https://community.valenced.app/pool/valenced.api.themes@1.0.2.zip",
           "sha256": "3404d287c0d0d0531d5a14e7301920f149e990d33ebb18be995e870ce1191180",
           "size": 65357,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=352.2"
+            }
+          }
+        },
+        "1.1.0": {
+          "url": "https://community.valenced.app/pool/valenced.api.themes@1.1.0.zip",
+          "sha256": "77d44e20b1e46ef73acbbd717c9c8cf0aa146864948d3ba18c08cc6244f7df08",
+          "size": 161506,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
