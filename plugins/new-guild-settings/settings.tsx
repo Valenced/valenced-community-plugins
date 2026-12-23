@@ -5,7 +5,8 @@ import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
 import type { Settings } from './shared'
 
-const { TableRadioGroup, TableRadioRow, TableRowGroup, TableSwitchRow } = Design
+const { TableCheckboxRow, TableRadioGroup, TableRadioRow, TableRowGroup } =
+	Design
 
 type SettingComponentProps = ComponentProps<
 	PluginSettingsComponent<{ jsonStorage: Settings }>
@@ -32,47 +33,55 @@ export default function SettingsComponent({
 	return (
 		<Page>
 			<TableRowGroup title="When joining a server">
-				<TableSwitchRow
+				<TableCheckboxRow
 					label="Mute server"
-					value={muted}
-					onValueChange={muted => storage.set({ muted })}
+					value="muted"
+					checked={muted}
+					onPress={() => storage.set({ muted: !muted })}
 				/>
-				<TableSwitchRow
+				<TableCheckboxRow
 					label="Suppress @everyone and @here"
-					value={suppressEveryone}
-					onValueChange={suppressEveryone => storage.set({ suppressEveryone })}
+					value="suppressEveryone"
+					checked={suppressEveryone}
+					onPress={() => storage.set({ suppressEveryone: !suppressEveryone })}
 				/>
-				<TableSwitchRow
+				<TableCheckboxRow
 					label="Suppress all role @mentions"
-					value={suppressRoles}
-					onValueChange={suppressRoles => storage.set({ suppressRoles })}
+					value="suppressRoles"
+					checked={suppressRoles}
+					onPress={() => storage.set({ suppressRoles: !suppressRoles })}
 				/>
-				<TableSwitchRow
+				<TableCheckboxRow
 					label="Suppress highlights"
-					value={suppressHighlights}
-					onValueChange={suppressHighlights =>
-						storage.set({ suppressHighlights })
+					value="suppressHighlights"
+					checked={suppressHighlights}
+					onPress={() =>
+						storage.set({ suppressHighlights: !suppressHighlights })
 					}
 				/>
-				<TableSwitchRow
+				<TableCheckboxRow
 					label="Mute new events"
-					value={muteEvents}
-					onValueChange={muteEvents => storage.set({ muteEvents })}
+					value="muteEvents"
+					checked={muteEvents}
+					onPress={() => storage.set({ muteEvents: !muteEvents })}
 				/>
-				<TableSwitchRow
+				<TableCheckboxRow
 					label="Mute mobile push notifications"
-					value={muteMobilePush}
-					onValueChange={muteMobilePush => storage.set({ muteMobilePush })}
+					value="muteMobilePush"
+					checked={muteMobilePush}
+					onPress={() => storage.set({ muteMobilePush: !muteMobilePush })}
 				/>
-				<TableSwitchRow
+				<TableCheckboxRow
 					label="Show all channels"
-					value={showAllChannels}
-					onValueChange={showAllChannels => storage.set({ showAllChannels })}
+					value="showAllChannels"
+					checked={showAllChannels}
+					onPress={() => storage.set({ showAllChannels: !showAllChannels })}
 				/>
-				<TableSwitchRow
+				<TableCheckboxRow
 					label="Hide names in voice channels"
-					value={hideVoiceNames}
-					onValueChange={hideVoiceNames => storage.set({ hideVoiceNames })}
+					value="hideVoiceNames"
+					checked={hideVoiceNames}
+					onPress={() => storage.set({ hideVoiceNames: !hideVoiceNames })}
 				/>
 			</TableRowGroup>
 			<TableRadioGroup

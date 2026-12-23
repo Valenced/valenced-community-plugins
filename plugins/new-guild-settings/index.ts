@@ -2,6 +2,7 @@ import { Stores } from '@valenced/discord/flux'
 import { lookupModule } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { after, instead } from '@valenced/patcher'
+import { noop } from '@valenced/utils/callback'
 import SettingsComponent from './settings'
 import { DefaultSettings, MessageNotifications } from './shared'
 import type { DiscordModules } from '@valenced/discord/types'
@@ -44,7 +45,7 @@ interface ChannelCollapseActionCreators {
 interface GuildActionCreators {
 	joinGuild(
 		guildId: string,
-		options?: { lurker?: boolean;[key: string]: unknown },
+		options?: { lurker?: boolean; [key: string]: unknown },
 	): Promise<unknown>
 	transitionToGuildSync(guildId: string): unknown
 }
@@ -85,10 +86,7 @@ export default plugin<{ jsonStorage: Settings }>({
 			withProps<OptInOnboardingUtils>('toggleShowAllChannels'),
 		)[0]
 		ChannelCollapseActionCreators = lookupModule(
-			withProps<ChannelCollapseActionCreators>(
-				'update',
-				'toggleCollapseGuild',
-			),
+			withProps<ChannelCollapseActionCreators>('update', 'toggleCollapseGuild'),
 		)[0]
 
 		const InstantInviteActionCreators = lookupModule(
@@ -116,25 +114,18 @@ export default plugin<{ jsonStorage: Settings }>({
 		)[0]
 		if (GuildActionCreators)
 			cleanup(
-				instead(
-					GuildActionCreators,
-					'joinGuild',
-					function (args, original) {
-						const result = Reflect.apply(original, this, args)
-						const [guildId, options] = args
+				instead(GuildActionCreators, 'joinGuild', function (args, original) {
+					const result = Reflect.apply(original, this, args)
+					const [guildId, options] = args
 
-						if (!options?.lurker)
-							result.then(() => applySettings(guildId), noop)
+					if (!options?.lurker) result.then(() => applySettings(guildId), noop)
 
-						return result
-					},
-				),
+					return result
+				}),
 			)
 	},
 	SettingsComponent,
 })
-
-function noop() { }
 
 function applySettings(guildId: string) {
 	const settings = { ...DefaultSettings, ...storage.cache }
