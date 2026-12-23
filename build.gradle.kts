@@ -325,7 +325,11 @@ configure(subprojects.filter { project -> pluginRoots.any { project.path.startsW
                 }
 
                 val clang = tool("clang++", findProperty("clangPath") as String?)
-                val ld64 = tool("ld64.lld", null, "ld")
+                val toolchainLd = sequenceOf(
+                    theos.resolve("toolchain/$hostTag/iphone/bin/ld64.lld"),
+                    theos.resolve("toolchain/$hostTag/iphone/bin/ld"),
+                ).firstOrNull(File::isFile)
+                val ld64 = toolchainLd ?: tool("ld64.lld", null, "ld")
                 val ldid = tool("ldid", findProperty("ldidPath") as String?)
 
                 val workDir = layout.buildDirectory.dir("tmp/iosDylib").get().asFile
