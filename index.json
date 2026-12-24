@@ -1740,7 +1740,7 @@
       ],
       "icon": "PaintPaletteIcon",
       "channels": {
-        "latest": "1.1.1"
+        "latest": "1.1.2"
       },
       "versions": {
         "1.0.0": {
@@ -1799,6 +1799,19 @@
           "url": "https://community.valenced.app/pool/valenced.api.themes@1.1.1.zip",
           "sha256": "6a5dc9ad94d6959d78c30c7767471b6b765a5b3faae65ce3dc3a88c0b1b50be4",
           "size": 163164,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=352.2"
+            }
+          }
+        },
+        "1.1.2": {
+          "url": "https://community.valenced.app/pool/valenced.api.themes@1.1.2.zip",
+          "sha256": "610d0d4c6759be7478446eb3bbb64561b315b7813e191822b95bd2d202a8e18d",
+          "size": 164897,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
