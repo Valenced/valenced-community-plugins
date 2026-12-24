@@ -705,6 +705,28 @@ static void VTHReapplyEmojiViews(void) {
     }
 }
 
+static BOOL VTHEmojiIsSystemBundle(NSBundle *bundle) {
+    NSString *path = bundle.bundlePath;
+    return [path hasPrefix:@"/System/"] || [path hasPrefix:@"/usr/libexec/"];
+}
+
+static UIImage *_Nullable VTHEmojiImageAtPath(NSString *path, UIImage *_Nullable originalImage) {
+    UIImage *image = [UIImage imageWithContentsOfFile:path];
+    CGImageRef cgImage = image.CGImage;
+    if (!image || !cgImage) return image;
+
+    CGFloat pixelWidth = (CGFloat)CGImageGetWidth(cgImage);
+    CGFloat pixelHeight = (CGFloat)CGImageGetHeight(cgImage);
+    CGFloat scale = 0;
+    if (originalImage.size.width > 0 && originalImage.size.height > 0) {
+        scale = MAX(pixelWidth / originalImage.size.width, pixelHeight / originalImage.size.height);
+    } else {
+        scale = [UIScreen mainScreen].scale;
+    }
+    if (!(scale > 0) || !isfinite(scale)) scale = 1.0;
+    return [UIImage imageWithCGImage:cgImage scale:scale orientation:image.imageOrientation];
+}
+
 static void VTHEmojiInstallHooks(void) {
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -714,8 +736,13 @@ static void VTHEmojiInstallHooks(void) {
             VTHImageNamedOriginal = original;
             IMP replacement = imp_implementationWithBlock(^UIImage *(id self, NSString *name) {
                 NSString *path = [[VTHEmojiApplier sharedApplier] overridePathForAsset:name];
-                UIImage *image = path ? [UIImage imageWithContentsOfFile:path] : nil;
-                if (image) return image;
+                if (path) {
+                    UIImage *originalImage = ((UIImage * (*)(id, SEL, NSString *))original)(
+                        self, @selector(imageNamed:), name);
+                    UIImage *image = VTHEmojiImageAtPath(path, originalImage);
+                    if (image) return image;
+                    if (originalImage) return originalImage;
+                }
                 return ((UIImage * (*)(id, SEL, NSString *))original)(self, @selector(imageNamed:), name);
             });
             method_setImplementation(imageNamed, replacement);
@@ -726,6 +753,10 @@ static void VTHEmojiInstallHooks(void) {
             IMP original = method_getImplementation(pathForResource);
             VTHPathForResourceOriginal = original;
             IMP replacement = imp_implementationWithBlock(^NSString *(NSBundle *self, NSString *name, NSString *type) {
+                if (VTHEmojiIsSystemBundle(self)) {
+                    return ((NSString * (*)(id, SEL, NSString *, NSString *))original)(
+                        self, @selector(pathForResource:ofType:), name, type);
+                }
                 NSString *asset = type.length ? [name stringByAppendingPathExtension:type] : name;
                 NSString *path = [[VTHEmojiApplier sharedApplier] overridePathForAsset:asset];
                 if (path) return path;

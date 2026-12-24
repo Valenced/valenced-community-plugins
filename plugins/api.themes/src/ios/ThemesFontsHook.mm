@@ -110,6 +110,21 @@ static NSArray<NSString *> *VTHSplitFontFamilies(NSString *name) {
     return families;
 }
 
+static BOOL VTHIsReservedSystemFontName(NSString *name) {
+    if (name.length == 0) return YES;
+    if ([name hasPrefix:@"."]) return YES;
+    static NSArray<NSString *> *prefixes;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        prefixes = @[
+            @"SF", @"Apple", @"Keyboard", @"UICTFont", @"System", @"system",
+        ];
+    });
+    for (NSString *prefix in prefixes)
+        if ([name hasPrefix:prefix]) return YES;
+    return NO;
+}
+
 static NSArray<NSString *> *VTHItalicFamilies(NSArray<NSString *> *names,
                                               NSSet<NSString *> *defined,
                                               BOOL *mapped) {
@@ -237,6 +252,7 @@ static VTHResolvedFontVariant *_Nullable VTHClosestVariant(NSArray<VTHResolvedFo
                           weight:(int)weight
                           italic:(BOOL)italic
                             size:(CGFloat)size {
+    if (VTHIsReservedSystemFontName(name)) return nil;
     NSArray<NSString *> *rawNames = VTHSplitFontFamilies(name);
     if (rawNames.count == 0) return nil;
 
@@ -429,28 +445,6 @@ static VTHResolvedFontVariant *_Nullable VTHClosestVariant(NSArray<VTHResolvedFo
         return ((UIFont * (*)(id, SEL, UIFontDescriptor *, CGFloat))descOriginal)(self, descSel, descriptor, size);
     });
     method_setImplementation(descMethod, descReplacement);
-
-    SEL systemSel = @selector(systemFontOfSize:);
-    Method systemMethod = class_getClassMethod(cls, systemSel);
-    IMP systemOriginal = method_getImplementation(systemMethod);
-    IMP systemReplacement = imp_implementationWithBlock(^UIFont *(id self, CGFloat size) {
-        VTHFontApplier *applier = [VTHFontApplier sharedApplier];
-        UIFont *font = [applier fontForName:@"systemFont" weight:VTHDefaultFontWeight italic:NO size:size];
-        if (font) return font;
-        return ((UIFont * (*)(id, SEL, CGFloat))systemOriginal)(self, systemSel, size);
-    });
-    method_setImplementation(systemMethod, systemReplacement);
-
-    SEL preferredSel = @selector(preferredFontForTextStyle:);
-    Method preferredMethod = class_getClassMethod(cls, preferredSel);
-    IMP preferredOriginal = method_getImplementation(preferredMethod);
-    IMP preferredReplacement = imp_implementationWithBlock(^UIFont *(id self, UIFontTextStyle style) {
-        VTHFontApplier *applier = [VTHFontApplier sharedApplier];
-        UIFont *font = [applier fontForName:@"systemFont" weight:VTHDefaultFontWeight italic:NO size:[UIFont systemFontSize]];
-        if (font) return font;
-        return ((UIFont * (*)(id, SEL, UIFontTextStyle))preferredOriginal)(self, preferredSel, style);
-    });
-    method_setImplementation(preferredMethod, preferredReplacement);
 }
 
 @end

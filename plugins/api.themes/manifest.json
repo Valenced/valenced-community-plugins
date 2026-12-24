@@ -11,7 +11,7 @@
 		"hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")"
 	],
 	"icon": "PaintPaletteIcon",
-	"version": "1.1.1",
+	"version": "1.1.2",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"

@@ -1,10 +1,33 @@
 #import "Themes.h"
 
+#import <math.h>
 #import <objc/runtime.h>
 
 #import "Logger.h"
 
 NS_ASSUME_NONNULL_BEGIN
+
+static BOOL VTHIsSystemBundle(NSBundle *bundle) {
+    NSString *path = bundle.bundlePath;
+    return [path hasPrefix:@"/System/"] || [path hasPrefix:@"/usr/libexec/"];
+}
+
+static UIImage *_Nullable VTHIconImageAtPath(NSString *path, UIImage *_Nullable originalImage) {
+    UIImage *image = [UIImage imageWithContentsOfFile:path];
+    CGImageRef cgImage = image.CGImage;
+    if (!image || !cgImage) return image;
+
+    CGFloat pixelWidth = (CGFloat)CGImageGetWidth(cgImage);
+    CGFloat pixelHeight = (CGFloat)CGImageGetHeight(cgImage);
+    CGFloat scale = 0;
+    if (originalImage.size.width > 0 && originalImage.size.height > 0) {
+        scale = MAX(pixelWidth / originalImage.size.width, pixelHeight / originalImage.size.height);
+    } else {
+        scale = [UIScreen mainScreen].scale;
+    }
+    if (!(scale > 0) || !isfinite(scale)) scale = 1.0;
+    return [UIImage imageWithCGImage:cgImage scale:scale orientation:image.imageOrientation];
+}
 
 static NSString *VTHNormalizeIconName(NSString *name) {
     static NSLocale *locale;
@@ -64,8 +87,16 @@ static NSString *VTHNormalizeIconName(NSString *name) {
             IMP original = method_getImplementation(imageNamed);
             IMP replacement = imp_implementationWithBlock(^UIImage *(id self, NSString *name) {
                 NSString *path = [[VTHIconApplier sharedApplier] overridePathForAsset:name];
-                UIImage *image = path ? [UIImage imageWithContentsOfFile:path] : nil;
-                if (image) return image;
+                if (path) {
+                    UIImage *originalImage = ((UIImage * (*)(id, SEL, NSString *))original)(
+                        self, imageNamedSel, name);
+                    if (originalImage) {
+                        UIImage *image = VTHIconImageAtPath(path, originalImage);
+                        if (image) return image;
+                        return originalImage;
+                    }
+                    return nil;
+                }
                 return ((UIImage * (*)(id, SEL, NSString *))original)(self, imageNamedSel, name);
             });
             method_setImplementation(imageNamed, replacement);
@@ -77,9 +108,21 @@ static NSString *VTHNormalizeIconName(NSString *name) {
             IMP original = method_getImplementation(imageNamedLong);
             IMP replacement = imp_implementationWithBlock(
                 ^UIImage *(id self, NSString *name, NSBundle *bundle, UITraitCollection *traits) {
+                    if (VTHIsSystemBundle(bundle)) {
+                        return ((UIImage * (*)(id, SEL, NSString *, NSBundle *, UITraitCollection *))original)(
+                            self, imageNamedLongSel, name, bundle, traits);
+                    }
                     NSString *path = [[VTHIconApplier sharedApplier] overridePathForAsset:name];
-                    UIImage *image = path ? [UIImage imageWithContentsOfFile:path] : nil;
-                    if (image) return image;
+                    if (path) {
+                        UIImage *originalImage = ((UIImage * (*)(id, SEL, NSString *, NSBundle *, UITraitCollection *))original)(
+                            self, imageNamedLongSel, name, bundle, traits);
+                        if (originalImage) {
+                            UIImage *image = VTHIconImageAtPath(path, originalImage);
+                            if (image) return image;
+                            return originalImage;
+                        }
+                        return nil;
+                    }
                     return ((UIImage * (*)(id, SEL, NSString *, NSBundle *, UITraitCollection *))original)(
                         self, imageNamedLongSel, name, bundle, traits);
                 });
@@ -91,6 +134,10 @@ static NSString *VTHNormalizeIconName(NSString *name) {
         if (pathMethod) {
             IMP original = method_getImplementation(pathMethod);
             IMP replacement = imp_implementationWithBlock(^NSString *(NSBundle *self, NSString *name, NSString *type) {
+                if (VTHIsSystemBundle(self)) {
+                    return ((NSString * (*)(id, SEL, NSString *, NSString *))original)(
+                        self, pathSel, name, type);
+                }
                 NSString *asset = type.length ? [name stringByAppendingPathExtension:type] : name;
                 NSString *path = [[VTHIconApplier sharedApplier] overridePathForAsset:asset];
                 if (path) return path;
