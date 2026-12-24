@@ -167,6 +167,9 @@ extern NSString *const VTHSystemEmojiFont;
 
 NSString *_Nullable VTHDiscordEmojiPathForAsset(NSString *assetName, NSString *cacheDir);
 
+void VTHSetAssetOverridesDisabled(BOOL disabled);
+BOOL VTHAssetOverridesDisabled(void);
+
 NSString *_Nullable VTHOptString(NSDictionary *_Nullable json, NSString *key);
 NSString *VTHOptStringOrEmpty(NSDictionary *_Nullable json, NSString *key);
 VTHColorsSelection *VTHColorsSelectionOf(NSDictionary *json);

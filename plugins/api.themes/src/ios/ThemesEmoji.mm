@@ -17,6 +17,15 @@ static const CGFloat kEmojiCanvasSize = 128.0;
 
 static IMP VTHImageNamedOriginal;
 static IMP VTHPathForResourceOriginal;
+static _Thread_local BOOL gVTHAssetOverridesDisabled = NO;
+
+void VTHSetAssetOverridesDisabled(BOOL disabled) {
+    gVTHAssetOverridesDisabled = disabled;
+}
+
+BOOL VTHAssetOverridesDisabled(void) {
+    return gVTHAssetOverridesDisabled;
+}
 
 @interface VTHEmojiApplier ()
 - (BOOL)hasSelection;
@@ -28,8 +37,11 @@ static IMP VTHPathForResourceOriginal;
 
 static NSString *_Nullable VTHEmojiCodepoints(NSString *assetName) {
     if (![assetName hasPrefix:kEmojiAssetPrefix] || ![assetName hasSuffix:kEmojiAssetSuffix]) return nil;
-    NSString *codepoints = [assetName substringWithRange:NSMakeRange(kEmojiAssetPrefix.length,
-        assetName.length - kEmojiAssetPrefix.length - kEmojiAssetSuffix.length)];
+    NSUInteger prefixLen = kEmojiAssetPrefix.length;
+    NSUInteger suffixLen = kEmojiAssetSuffix.length;
+    if (assetName.length <= prefixLen + suffixLen) return nil;
+    NSString *codepoints = [assetName substringWithRange:NSMakeRange(prefixLen,
+        assetName.length - prefixLen - suffixLen)];
     static NSRegularExpression *regex;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
@@ -768,28 +780,59 @@ NSString *_Nullable VTHDiscordEmojiPathForAsset(NSString *assetName, NSString *c
     NSString *candidate = VTHEmojiNormalizeAssetName(assetName);
     if (![candidate hasSuffix:kEmojiAssetSuffix])
         candidate = [candidate stringByAppendingPathExtension:@"png"];
-    if (!VTHEmojiCodepoints(candidate)) return nil;
+    NSString *codepoints = VTHEmojiCodepoints(candidate);
+    if (!codepoints) return nil;
 
     NSString *cacheFile = [cacheDir stringByAppendingPathComponent:candidate];
     if ([[NSFileManager defaultManager] fileExistsAtPath:cacheFile]) return cacheFile;
 
     NSString *name = [candidate stringByDeletingPathExtension];
+    NSString *resourcePath = nil;
+    UIImage *image = nil;
+    VTHSetAssetOverridesDisabled(YES);
     if (VTHPathForResourceOriginal) {
         NSString *path = ((NSString * (*)(id, SEL, NSString *, NSString *))VTHPathForResourceOriginal)(
             [NSBundle mainBundle], @selector(pathForResource:ofType:), name, @"png");
-        if (path.length && [[NSFileManager defaultManager] fileExistsAtPath:path]) return path;
+        if (path.length && [[NSFileManager defaultManager] fileExistsAtPath:path]) resourcePath = path;
     }
-
-    UIImage *image = nil;
-    if (VTHImageNamedOriginal) {
-        image = ((UIImage * (*)(id, SEL, NSString *))VTHImageNamedOriginal)(
-            [UIImage class], @selector(imageNamed:), name);
-    } else {
-        image = [UIImage imageNamed:name];
+    if (!resourcePath) {
+        if (VTHImageNamedOriginal) {
+            image = ((UIImage * (*)(id, SEL, NSString *))VTHImageNamedOriginal)(
+                [UIImage class], @selector(imageNamed:), name);
+        } else {
+            image = [UIImage imageNamed:name];
+        }
     }
-    if (!image) return nil;
+    VTHSetAssetOverridesDisabled(NO);
+    if (resourcePath) return resourcePath;
 
-    NSData *png = UIImagePNGRepresentation(image);
+    NSData *png = image ? UIImagePNGRepresentation(image) : nil;
+    // cursed stuff but it fixes previews being themed
+    if (!png) {
+        NSString *text = VTHEmojiText(codepoints);
+        UIFont *font = [UIFont fontWithName:@"AppleColorEmoji" size:kEmojiCanvasSize]
+                    ?: [UIFont systemFontOfSize:kEmojiCanvasSize];
+        if (text.length == 0 || !font || !VTHFontCoversEmojiText(font, text)) return nil;
+
+        CGSize canvas = CGSizeMake(kEmojiCanvasSize, kEmojiCanvasSize);
+        UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat defaultFormat];
+        format.opaque = NO;
+        UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:canvas format:format];
+        image = [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+            NSDictionary *attributes = @{ NSFontAttributeName: font };
+            CGSize textSize = [text sizeWithAttributes:attributes];
+            if (textSize.width <= 0 || textSize.height <= 0) return;
+            CGFloat scale = MIN(1.0, canvas.width / textSize.width);
+            scale = MIN(scale, canvas.height / textSize.height);
+
+            CGContextRef cg = context.CGContext;
+            CGContextTranslateCTM(cg, canvas.width / 2.0, canvas.height / 2.0);
+            CGContextScaleCTM(cg, scale, scale);
+            [text drawAtPoint:CGPointMake(-textSize.width / 2.0, -textSize.height / 2.0)
+               withAttributes:attributes];
+        }];
+        png = image ? UIImagePNGRepresentation(image) : nil;
+    }
     if (!png) return nil;
 
     NSError *error = nil;
@@ -911,8 +954,22 @@ NSString *_Nullable VTHDiscordEmojiPathForAsset(NSString *assetName, NSString *c
     if ([font isEqualToString:VTHSystemEmojiFont]) {
         return [UIFont fontWithName:@"AppleColorEmoji" size:128.0];
     }
-    NSString *postScript = VTHEmojiRegisterFont(font);
-    if (!postScript) {
+    static NSMutableDictionary<NSString *, NSString *> *fontCache;
+    static NSObject *fontCacheLock;
+    static dispatch_once_t cacheOnce;
+    dispatch_once(&cacheOnce, ^{
+        fontCache = [NSMutableDictionary dictionary];
+        fontCacheLock = [NSObject new];
+    });
+    NSString *postScript = nil;
+    @synchronized(fontCacheLock) {
+        postScript = fontCache[font];
+        if (!postScript) {
+            postScript = VTHEmojiRegisterFont(font);
+            fontCache[font] = postScript ?: @"";
+        }
+    }
+    if (postScript.length == 0) {
         ValencedLog(@"Themes: missing emoji font %@", font);
         return nil;
     }
@@ -965,7 +1022,7 @@ NSString *_Nullable VTHDiscordEmojiPathForAsset(NSString *assetName, NSString *c
 }
 
 - (nullable NSString *)overridePathForAsset:(NSString *)assetName {
-    if (assetName.length == 0) return nil;
+    if (assetName.length == 0 || VTHAssetOverridesDisabled()) return nil;
     @synchronized(self) {
         VTHEmojiSelection *selection = _selection;
         if (!selection) return nil;
@@ -1000,6 +1057,7 @@ NSString *_Nullable VTHDiscordEmojiPathForAsset(NSString *assetName, NSString *c
 }
 
 - (nullable NSString *)overridePathForEmojiText:(NSString *)text {
+    if (VTHAssetOverridesDisabled()) return nil;
     NSString *codepoints = VTHEmojiCodepointsForText(text);
     if (!codepoints) return nil;
 

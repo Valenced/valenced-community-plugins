@@ -45,7 +45,7 @@ static NSString *VTHNormalizeIconName(NSString *name) {
 }
 
 - (nullable NSString *)overridePathForAsset:(NSString *)assetName {
-    if (assetName.length == 0) return nil;
+    if (assetName.length == 0 || VTHAssetOverridesDisabled()) return nil;
     NSString *key = VTHNormalizeIconName(assetName);
     NSString *path;
     @synchronized(self) { path = _files[key]; }
