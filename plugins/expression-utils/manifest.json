@@ -1,0 +1,28 @@
+{
+	"format": 1,
+	"id": "dev.zaveqo.expression-utils",
+	"name": "Expression Utils",
+	"description": "Adds useful actions to custom emoji and sticker sheets, including cloning expressions to servers you manage.",
+	"author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+	"contributors": ["Livie <755950362342457384>"],
+	"icon": "EmojiSmilingFaceWithHeartsIcon",
+	"version": "1.3.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"dev.zaveqo.toast-api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js",
+		"android": {
+			"path": "plugin.jar",
+			"class": "dev.kmmiio99o.expressionutils.ExpressionUtils"
+		}
+	}
+}
