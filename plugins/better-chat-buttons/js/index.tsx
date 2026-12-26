@@ -23,7 +23,7 @@ export interface Settings {
 	}
 }
 
-let reRenderActions: ReturnType<typeof useReRender>
+let reRenderActions: ReturnType<typeof useReRender> | undefined
 
 export default plugin<{ jsonStorage: Settings }>({
 	jsonStorage: {
@@ -82,13 +82,17 @@ export default plugin<{ jsonStorage: Settings }>({
 							if (item.sendVoiceMessageEnabled)
 								item.sendVoiceMessageEnabled = !settings.hide.voice
 
-							const { sendEnabled } = item
+							const { sendEnabled, sendVoiceMessageEnabled } = item
 
 							reRenderActions?.()
 
-							if (settings.collapse.send) {
-								if (!sendEnabled) return null
-							}
+							// The voice message button is the same component
+							if (
+								settings.collapse.send &&
+								!sendEnabled &&
+								!sendVoiceMessageEnabled
+							)
+								return null
 
 							return tree
 						}),
@@ -151,7 +155,8 @@ export default plugin<{ jsonStorage: Settings }>({
 		const settings = await storage.get()
 	},
 	stop() {
-		reRenderActions()
+		// Unset if no chat was opened yet
+		reRenderActions?.()
 	},
 	SettingsComponent,
 })
