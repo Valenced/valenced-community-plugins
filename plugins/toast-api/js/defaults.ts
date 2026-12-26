@@ -22,7 +22,7 @@ export const DEFAULTS: ToastApiSettings = {
 	showSecondIcon: false,
 	lineClamp: 3,
 
-	textVariant: 'text-sm/semibold',
+	textVariant: 'body-md/normal',
 	textSize: 0,
 	textColor: '',
 	fontFamily: '',
@@ -30,7 +30,7 @@ export const DEFAULTS: ToastApiSettings = {
 	borderColor: '',
 
 	showSubtitle: true,
-	subtitleVariant: 'text-sm/normal',
+	subtitleVariant: 'body-sm/normal',
 
 	overrideDiscordToasts: false,
 }
