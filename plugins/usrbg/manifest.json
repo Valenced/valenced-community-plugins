@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "fyrek1d.usrbg",
+	"name": "USRBG",
+	"description": "Show custom profile banners from the USRBG database. The database is cached locally and refreshed in the background.",
+	"author": "fyrek1d (https://github.com/fyrek1d \"GitHub\")",
+	"icon": "ImageIcon",
+	"version": "1.0.2",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1.0.0 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
