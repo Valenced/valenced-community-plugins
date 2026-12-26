@@ -1,4 +1,4 @@
-package dev.kmmiio99o.expressionutils
+package dev.zaveqo.expressionutils
 
 import android.app.Activity
 import android.content.ClipData
@@ -16,10 +16,9 @@ private const val FILE_PROVIDER_CLASS = "androidx.core.content.FileProvider"
 
 internal suspend fun copyImageToClipboard(
 	activity: Activity,
-	url: String,
+	image: ImagePayload,
 	fileName: String,
 ): ImageTransferResult {
-	val image = fetchImage(url)
 	val file = saveImageForClipboard(activity, image)
 	val uri = try {
 		fileProviderUri(activity, file)

@@ -41,7 +41,11 @@ function base64ByteLength(base64: string): number {
 
 function canonicalImageName(requestedName: string, mimeType: string): string {
 	const extension =
-		mimeType === 'image/gif' ? 'gif' : mimeType === 'image/apng' ? 'apng' : 'png'
+		mimeType === 'image/gif'
+			? 'gif'
+			: mimeType === 'image/apng'
+				? 'apng'
+				: 'png'
 	const dot = requestedName.lastIndexOf('.')
 	const base = dot > 0 ? requestedName.slice(0, dot) : requestedName
 	return `${base}.${extension}`

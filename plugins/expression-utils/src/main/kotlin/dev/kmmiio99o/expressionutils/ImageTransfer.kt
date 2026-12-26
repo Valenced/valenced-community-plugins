@@ -1,4 +1,4 @@
-package dev.kmmiio99o.expressionutils
+package dev.zaveqo.expressionutils
 
 import android.app.Activity
 import android.net.Uri
@@ -10,10 +10,9 @@ internal data class ImageTransferResult(
 
 internal fun downloadImageToDownloads(
 	activity: Activity,
-	url: String,
+	image: ImagePayload,
 	fileName: String,
 ): ImageTransferResult {
-	val image = fetchImage(url)
 	val uri = saveImageToDownloads(activity, fileName, image)
 	return ImageTransferResult(uri, image.bytes.size)
 }

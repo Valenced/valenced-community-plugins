@@ -1,4 +1,4 @@
-package dev.kmmiio99o.expressionutils
+package dev.zaveqo.expressionutils
 
 import android.app.Activity
 import android.content.ContentValues

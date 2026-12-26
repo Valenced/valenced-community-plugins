@@ -1,6 +1,6 @@
 @file:JvmName("ExpressionUtils")
 
-package dev.kmmiio99o.expressionutils
+package dev.zaveqo.expressionutils
 
 import app.valenced.bridge.asDelegate
 import app.valenced.plugins.PluginScope
@@ -19,20 +19,28 @@ val expressionUtils = plugin {
 		storagePermission.install()
 
 		registerNativeAsyncMethod("${manifest.id}.copyImage") { args ->
-			val (url, fileName) = args.toImageArgs()
+			val (base64, mimeType, fileName) = args.toImageArgs()
 			val activity = awaitAppActivity()
 			val image = withContext(Dispatchers.IO) {
-				copyImageToClipboard(activity, url, fileName)
+				copyImageToClipboard(
+					activity,
+					ImagePayload.fromBase64(base64, mimeType),
+					fileName,
+				)
 			}
 			mapOf("uri" to image.uri.toString(), "bytes" to image.bytes)
 		}
 
 		registerNativeAsyncMethod("${manifest.id}.downloadImage") { args ->
-			val (url, fileName) = args.toImageArgs()
+			val (base64, mimeType, fileName) = args.toImageArgs()
 			val activity = awaitAppActivity()
 			storagePermission.ensureGranted(activity)
 			val image = withContext(Dispatchers.IO) {
-				downloadImageToDownloads(activity, url, fileName)
+				downloadImageToDownloads(
+					activity,
+					ImagePayload.fromBase64(base64, mimeType),
+					fileName,
+				)
 			}
 			mapOf("uri" to image.uri.toString(), "bytes" to image.bytes)
 		}
@@ -43,17 +51,15 @@ val expressionUtils = plugin {
 	}
 }
 
-private fun List<Any?>.toImageArgs(): Pair<String, String> {
+private fun List<Any?>.toImageArgs(): Triple<String, String, String> {
 	val args = asDelegate()
-	val source by args.string()
+	val base64 by args.string()
+	val mimeType by args.string()
 	val fileName by args.string()
-	require(source.startsWith("https://", ignoreCase = true)) {
-		"Only HTTPS image URLs are supported"
-	}
 	require(fileName.matches(Regex("[A-Za-z0-9._-]{1,128}"))) {
 		"Invalid image file name"
 	}
-	return source to fileName
+	return Triple(base64, mimeType, fileName)
 }
 
 private suspend fun PluginScope.awaitAppActivity() =

@@ -12,17 +12,25 @@ const mimeByExtension: Record<string, string> = {
 	png: 'image/png',
 	apng: 'image/png',
 	gif: 'image/gif',
+	webp: 'image/webp',
 }
 
-export function getExpressionAsset(sticker: StickerNode) {
-	const extension = extensionByFormat[sticker.format_type]
+export function getExpressionAsset(sticker: StickerNode, preferWebP = false) {
 	const url = modules.stickerUtils?.getStickerAssetUrl(sticker, {
 		isPreview: false,
 	})
-	if (!url || !extension) throw new Error('Unsupported sticker asset.')
+	if (!url) throw new Error('Unsupported sticker asset.')
+	const webp =
+		preferWebP &&
+		sticker.format_type === StickerFormat.PNG &&
+		/\.webp(?=\?|$)/i.test(url)
+	const extension = webp ? 'webp' : extensionByFormat[sticker.format_type]
+	if (!extension) throw new Error('Unsupported sticker asset.')
 
 	return {
-		url: url.replace(/\.webp(?=\?|$)/i, extension === 'gif' ? '.gif' : '.png'),
+		url: webp
+			? url
+			: url.replace(/\.webp(?=\?|$)/i, extension === 'gif' ? '.gif' : '.png'),
 		extension,
 		mimeType: mimeByExtension[extension]!,
 	}

@@ -1,4 +1,6 @@
 import { instead } from '@valenced/patcher'
+import { findInReactFiber } from '@valenced/utils/react'
+import type { ReactElement } from 'react'
 
 export interface ElementLike {
 	type?: unknown
@@ -25,22 +27,11 @@ export function patchFunction(
 export function findReactNode(
 	root: unknown,
 	predicate: (value: ElementLike) => boolean,
-	visited = new Set<object>(),
 ): ElementLike | undefined {
-	if (!root || typeof root !== 'object' || visited.has(root)) return
-	visited.add(root)
-
-	if (Array.isArray(root)) {
-		for (const item of root) {
-			const match = findReactNode(item, predicate, visited)
-			if (match) return match
-		}
-		return
-	}
-
-	const element = root as ElementLike
-	if (predicate(element)) return element
-	return findReactNode(element.props?.children, predicate, visited)
+	if (!root || typeof root !== 'object') return
+	return findInReactFiber(root as ReactElement, node =>
+		predicate(node as ElementLike),
+	) as ElementLike | undefined
 }
 
 export function insertRowsIntoActionSheetGroup(

@@ -1,7 +1,8 @@
 import { ActionSheetActionCreators } from '@valenced/discord/actions'
 import { Design } from '@valenced/discord/design'
 import { getStore, Stores } from '@valenced/discord/flux'
-import { getModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
+import { getModules } from '@valenced/modules/finders'
+import { withDefaultExport, withProps } from '@valenced/modules/finders/filters'
 import { useEffect, useState } from 'react'
 import { Image } from 'react-native'
 import {
@@ -10,11 +11,9 @@ import {
 	openUnicodeEmojiActionSheet,
 } from '../utils/openEmojiActionSheet'
 
-export interface TypingIndicatorEmoji {
-	id?: string | null
-	name?: string
-	animated?: boolean
-}
+export type TypingIndicatorEmoji =
+	| { id: string; name?: string; animated?: boolean }
+	| { id?: null; name: string; animated?: boolean }
 
 type ReportError = (error: unknown) => void
 
@@ -95,11 +94,14 @@ function useResolvedEmojis(emojis: TypingIndicatorEmoji[]) {
 		let active = true
 		const initial = emojis.map(resolveEmoji)
 		setResolved(initial)
-		const missing = initial.filter(emoji => emoji.id && !emoji.name)
+		const missing = initial.filter(
+			(emoji): emoji is Extract<TypingIndicatorEmoji, { id: string }> =>
+				!!emoji.id && !emoji.name,
+		)
 		if (missing.length === 0) return
 
-		const cancel = getModuleWithImportedPath<EmojiSourceModule>(
-			'modules/emojis/records/ExpressionSourceRecord.tsx',
+		const cancel = getModules(
+			withProps<EmojiSourceModule>('getEmojiSourceData'),
 			module => {
 				void Promise.all(
 					initial.map(async emoji => {
@@ -116,6 +118,7 @@ function useResolvedEmojis(emojis: TypingIndicatorEmoji[]) {
 					if (active) setResolved(next)
 				})
 			},
+			{ max: 1 },
 		)
 
 		return () => {
@@ -192,12 +195,15 @@ function TypingIndicatorEmojis({
 
 	useEffect(
 		() =>
-			getModuleWithImportedPath<UnicodeEmojisModule>(
-				'modules/emojis/UnicodeEmojis.tsx',
+			getModules(
+				withDefaultExport(
+					withProps<UnicodeEmojisModule['default']>('convertSurrogateToName'),
+				),
 				module => {
 					UnicodeEmojis = module.default
 					setUnicodeReady(true)
 				},
+				{ max: 1 },
 			),
 		[],
 	)

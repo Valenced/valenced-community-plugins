@@ -1,20 +1,40 @@
+import {
+	ActionSheetActionCreators,
+	ToastActionCreators,
+} from '@valenced/discord/actions'
 import { Tokens } from '@valenced/discord/common/tokens'
-import { lookupModuleWithImportedPath } from '@valenced/discord/utils/modules/finders'
+import { instead } from '@valenced/patcher'
 import { lookupGeneratedIconComponent } from '@valenced/utils/discord'
 import { Pressable } from 'react-native'
+import { showToast } from '../utils/toasts'
 import { findReactNode } from './reactTree'
 import type { StickerNode } from '../types'
 import type { ElementLike } from './reactTree'
 
 type ReportError = (error: unknown) => void
-type FavoriteRow = { siblings: unknown[]; index: number; button: ElementLike }
+type FavoriteButton = ElementLike & {
+	props: NonNullable<ElementLike['props']> & {
+		onPress: () => void
+		variant: 'primary' | 'tertiary'
+	}
+}
+type FavoriteRow = {
+	siblings: unknown[]
+	index: number
+	button: FavoriteButton
+}
 type SheetControls = {
 	row?: FavoriteRow
 	menu?: { siblings: unknown[]; index: number }
 }
-type ActionModule = { default?: Record<string, unknown> }
+type StickerDetailProps = Record<string, unknown> & { sticker: StickerNode }
+type StickerDetail = (props: StickerDetailProps) => unknown
 
-const isFavoriteButton = (node: ElementLike) =>
+let originalStickerDetail: StickerDetail | undefined
+let wrappedStickerDetail: StickerDetail | undefined
+let activeReportError: ReportError | undefined
+
+const isFavoriteButton = (node: ElementLike): node is FavoriteButton =>
 	typeof node.props?.onPress === 'function' &&
 	(node.props.variant === 'primary' || node.props.variant === 'tertiary')
 
@@ -41,7 +61,8 @@ function findSheetControls(root: unknown, moreIcon: unknown): SheetControls {
 			for (let index = 0; index < value.length; index++) {
 				if (index && isDivider(value[index - 1])) {
 					const button = findReactNode(value[index], isFavoriteButton)
-					if (button) row = { siblings: value, index: index - 1, button }
+					if (button && isFavoriteButton(button))
+						row = { siblings: value, index: index - 1, button }
 				}
 				if (findReactNode(value[index], isMenu))
 					menu = { siblings: value, index }
@@ -56,34 +77,15 @@ function findSheetControls(root: unknown, moreIcon: unknown): SheetControls {
 }
 
 function invokeNativeFavorite(onPress: () => void, keepSheetOpen: boolean) {
-	const [toasts] = lookupModuleWithImportedPath<ActionModule>(
-		'modules/toast/native/ToastActionCreators.tsx',
-	)
-	const toastActions = toasts?.default
-	const toastOpen = toastActions?.open
-	let sheetActions: Record<string, unknown> | undefined
-	let sheetHide: unknown
-	if (keepSheetOpen) {
-		const [sheetModule] = lookupModuleWithImportedPath<ActionModule>(
-			'modules/action_sheet/native/ActionSheetActionCreators.tsx',
+	const restore = [instead(ToastActionCreators, 'open', () => {})]
+	if (keepSheetOpen)
+		restore.push(
+			instead(ActionSheetActionCreators, 'hideActionSheet', () => {}),
 		)
-		sheetActions = sheetModule?.default
-		sheetHide = sheetActions?.hideActionSheet
-	}
-	if (
-		!toastActions ||
-		typeof toastOpen !== 'function' ||
-		(keepSheetOpen && (!sheetActions || typeof sheetHide !== 'function'))
-	)
-		throw new Error('Discord favorite feedback actions were not found.')
-
-	toastActions.open = () => undefined
-	if (sheetActions) sheetActions.hideActionSheet = () => undefined
 	try {
 		onPress()
 	} finally {
-		toastActions.open = toastOpen
-		if (sheetActions) sheetActions.hideActionSheet = sheetHide
+		restore.forEach(undo => undo())
 	}
 }
 
@@ -94,13 +96,12 @@ function addFavoriteStar(
 	reportError: ReportError,
 ) {
 	const { row, menu } = controls
-	const isFavorite = row.button.props?.variant === 'tertiary'
+	const isFavorite = row.button.props.variant === 'tertiary'
 	const StarIcon = lookupGeneratedIconComponent(
 		isFavorite ? 'StarIcon' : 'StarOutlineIcon',
 	)
-	const onPress = row.button.props?.onPress
-	if (!StarIcon || typeof onPress !== 'function')
-		throw new Error('Discord favorite star or action was not found.')
+	const onPress = row.button.props.onPress
+	if (!StarIcon) throw new Error('Discord favorite star was not found.')
 	const triggerFavorite = () => Reflect.apply(onPress, undefined, [])
 
 	const star = (
@@ -119,6 +120,11 @@ function addFavoriteStar(
 			onPress={() => {
 				try {
 					invokeNativeFavorite(triggerFavorite, keepSheetOpen)
+					showToast(
+						`EXPRESSION_UTILS_FAVORITE_${label.toUpperCase()}`,
+						`${isFavorite ? 'Removed' : 'Added'} ${label} ${isFavorite ? 'from' : 'to'} favorites.`,
+						isFavorite ? 'default' : 'success',
+					)
 				} catch (error) {
 					reportError(`Favorite ${label} action failed: ${String(error)}`)
 				}
@@ -170,12 +176,6 @@ export function patchEmojiFavoriteStar(
 function patchStickerFavoriteStar(root: unknown, reportError: ReportError) {
 	patchFavorite(root, 'sticker', true, reportError)
 }
-
-type StickerDetailProps = Record<string, unknown> & { sticker: StickerNode }
-type StickerDetail = (props: StickerDetailProps) => unknown
-let originalStickerDetail: StickerDetail | undefined
-let wrappedStickerDetail: StickerDetail | undefined
-let activeReportError: ReportError | undefined
 
 export function patchStickerDetailFavoriteStar(
 	root: unknown,
