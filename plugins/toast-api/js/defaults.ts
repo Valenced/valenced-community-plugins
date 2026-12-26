@@ -22,7 +22,7 @@ export const DEFAULTS: ToastApiSettings = {
 	showSecondIcon: false,
 	lineClamp: 3,
 
-	textVariant: 'body-sm/semibold',
+	textVariant: 'body-md/normal',
 	textSize: 0,
 	textColor: '',
 	fontFamily: '',

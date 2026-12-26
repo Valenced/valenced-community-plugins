@@ -1,4 +1,5 @@
-import type { ComponentType, ReactNode } from 'react'
+import type { Design } from '@valenced/discord/design'
+import type { ComponentProps, ComponentType, ReactNode } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 
 export type ToastPosition = 'top' | 'bottom'
@@ -7,7 +8,9 @@ export type ToastVariant =
 	'default' | 'success' | 'critical' | 'warning' | 'info'
 export type ToastDurationMode = 'toast' | 'default' | 'override'
 
-export type ToastTextVariant = string
+export type ToastTextVariant = NonNullable<
+	ComponentProps<Design['Text']>['variant']
+>
 
 export interface ToastIconEntity {
 	type: string
@@ -85,7 +88,7 @@ export interface ToastApiSettings {
 	textVariant: ToastTextVariant
 	/** `0` keeps the variant's own size. */
 	textSize: number
-	/** Semantic token name or `#hex`. Empty keeps `mobile-text-heading-primary`. */
+	/** Semantic token name or `#hex`. Empty keeps Discord's `text-strong` toast color. */
 	textColor: string
 	fontFamily: string
 	/** `#hex`. Empty keeps `MOBILE_TOAST_BACKGROUND_DEFAULT`. */

@@ -230,8 +230,8 @@ export function ToastCard({
 				]}
 			>
 				<Text
-					variant={settings.textVariant as any}
-					color="mobile-text-heading-primary"
+					variant={settings.textVariant}
+					color="text-strong"
 					lineClamp={settings.lineClamp}
 					style={titleStyle}
 				>
@@ -239,8 +239,8 @@ export function ToastCard({
 				</Text>
 				{subtitle != null && (
 					<Text
-						variant={settings.subtitleVariant as any}
-						color="mobile-text-heading-primary"
+						variant={settings.subtitleVariant}
+						color="text-strong"
 						lineClamp={settings.lineClamp}
 						style={subtitleStyle}
 					>
