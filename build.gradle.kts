@@ -271,6 +271,7 @@ configure(subprojects.filter { project -> pluginRoots.any { project.path.startsW
             mustRunAfter(cleanTasks)
 
             inputs.files(iosSources).withPropertyName("iosSources")
+            inputs.files(fileTree(iosDir) { include("**/*.h") }, rootProject.fileTree("ios/include")).withPropertyName("iosHeaders")
             val outDylib = layout.buildDirectory.file("outputs/ios/plugin.dylib")
             outputs.file(outDylib).withPropertyName("dylib")
 
