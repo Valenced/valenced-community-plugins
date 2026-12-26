@@ -22,16 +22,19 @@ function randStr(charset: string, len: number) {
 	return s
 }
 
+// Both hooks see the same upload, so it keeps the first name it gets
+const generated = new Set<string>()
+
 function rename(file: any, charset: string, len: number) {
 	const f = file?.file ?? file
 	const name = f?.filename ?? f?.name
-	if (typeof name !== 'string') return
+	if (typeof name !== 'string' || generated.has(name)) return
 
 	const dot = name.lastIndexOf('.')
 	const ext = dot !== -1 ? name.slice(dot) : ''
-	if (dot === len && name.length === len + ext.length) return
 
 	const newName = randStr(charset, len) + ext
+	generated.add(newName)
 	if (f.filename) f.filename = newName
 	if (f.name) f.name = newName
 }
