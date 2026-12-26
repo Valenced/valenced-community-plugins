@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "hawkff.media-zoom",
+	"name": "Media Zoom",
+	"description": "Zoom in up to 100× in the media viewer.",
+	"author": "hawkff (https://github.com/hawkff \"GitHub\")",
+	"icon": "MagnifyingGlassIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": ">=358.15"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
