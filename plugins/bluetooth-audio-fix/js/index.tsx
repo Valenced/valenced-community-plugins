@@ -8,6 +8,14 @@ import { noop } from '@valenced/utils/callback'
 const { AlertActionButton, AlertModal } = Design
 const { Platform } = ReactNative
 
+// getNativeModule throws for missing modules, and names differ between Discord versions
+function findNativeModule<T>(...names: string[]) {
+	for (const name of names)
+		try {
+			return getNativeModule<T>(name)
+		} catch {}
+}
+
 export default plugin({
 	start({ cleanup, plugin }) {
 		if (Platform.OS !== 'android') {
@@ -28,9 +36,9 @@ export default plugin({
 			return
 		}
 
-		const audioManager =
-			getNativeModule('NativeAudioManagerModule') ??
-			getNativeModule('RTNAudioManager')
+		const audioManager = findNativeModule<{
+			setCommunicationModeOn(on: boolean): void
+		}>('NativeAudioManagerModule', 'RTNAudioManager')
 		if (!audioManager) {
 			plugin.reportError('AudioManager module not found')
 			plugin.disable()
@@ -38,5 +46,12 @@ export default plugin({
 		}
 
 		cleanup(instead(audioManager, 'setCommunicationModeOn', noop))
+
+		// Turns the screen off when something is near it, as if on the earpiece
+		const proximitySensor = findNativeModule<{
+			setProximityMonitoringEnabled(enabled: boolean): void
+		}>('NativeProximitySensorManagerModule')
+		if (proximitySensor)
+			cleanup(instead(proximitySensor, 'setProximityMonitoringEnabled', noop))
 	},
 })
