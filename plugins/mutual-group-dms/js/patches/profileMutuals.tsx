@@ -12,95 +12,20 @@ import {
 import { formatMutualGroupsLabel, getMutualGroupDMs } from '../groups'
 import type { PluginApi } from '@valenced/plugins/types'
 import type { ReactElement, ReactNode } from 'react'
+import type {
+	DefaultFnModule,
+	MutualsHeaderProps,
+	MutualsSheetProps,
+	SegmentedControlArgs,
+	SegmentedControlModule,
+	SegmentedItem,
+	UserLike,
+} from '../types'
 
 const { Text } = Design
 
 const MUTUAL_GROUP_DMS_TAB_ID = 'MUTUAL_GROUP_DMS'
 const STANDALONE_SHEET_KEY = 'hxraira-mutual-groups-sheet'
-
-interface UserLike {
-	id?: string
-}
-
-interface MutualsHeaderProps {
-	user?: UserLike
-	guildId?: string | null
-}
-
-interface MutualsSheetProps {
-	user?: UserLike
-	section?: string
-	guildId?: string | null
-}
-
-interface SegmentedItem {
-	id: string
-	label: string
-	page?: ReactNode
-	count?: number
-	icon?: ReactNode
-}
-
-interface SegmentedControlArgs {
-	items: SegmentedItem[]
-	pageWidth: number
-	defaultIndex?: number
-	[key: string]: unknown
-}
-
-interface SegmentedControlModule {
-	useSegmentedControlState: (opts: SegmentedControlArgs) => unknown
-}
-
-interface DefaultFnModule<A extends unknown[], R> {
-	default: (...args: A) => R
-}
-
-function safeInstead<
-	T extends object,
-	K extends keyof T,
-	Fn extends (...args: never[]) => unknown = T[K] extends (
-		...args: infer A
-	) => infer R
-		? (...args: A) => R
-		: (...args: unknown[]) => unknown,
->(
-	target: T,
-	key: K,
-	hook: (this: unknown, args: Parameters<Fn>, orig: Fn) => ReturnType<Fn>,
-): () => void {
-	try {
-		return instead(target as never, key as never, hook as never)
-	} catch {
-		const orig = target[key] as unknown as Fn
-		if (typeof orig !== 'function') return () => {}
-		const wrapped = function (this: unknown, ...args: Parameters<Fn>) {
-			return hook.call(this, args, orig)
-		}
-		try {
-			Object.defineProperty(target, key, {
-				value: wrapped,
-				writable: true,
-				configurable: true,
-				enumerable: true,
-			})
-		} catch {
-			return () => {}
-		}
-		return () => {
-			try {
-				if (target[key] === (wrapped as unknown)) {
-					Object.defineProperty(target, key, {
-						value: orig,
-						writable: true,
-						configurable: true,
-						enumerable: true,
-					})
-				}
-			} catch {}
-		}
-	}
-}
 
 function findFirstOnPress(
 	node: ReactNode,
@@ -149,8 +74,8 @@ export function patchProfileMutuals(cleanup: PluginApi['cleanup']): void {
 				patchedShouldShow = true
 
 				cleanup(
-					safeInstead(ns, 'default', function (args, orig) {
-						const shown = Reflect.apply(orig, this, args)
+					instead(ns, 'default', (args, orig) => {
+						const shown = orig(...args)
 						if (shown) return true
 						const user = args[0]
 						return getMutualGroupDMs(user?.id).length > 0
@@ -173,8 +98,8 @@ export function patchProfileMutuals(cleanup: PluginApi['cleanup']): void {
 				patchedHeader = true
 
 				cleanup(
-					safeInstead(ns, 'default', function (args, orig) {
-						const res = Reflect.apply(orig, this, args)
+					instead(ns, 'default', (args, orig) => {
+						const res = orig(...args)
 						const user = args[0]?.user
 						const groups = getMutualGroupDMs(user?.id)
 						if (groups.length === 0) return res
@@ -189,13 +114,11 @@ export function patchProfileMutuals(cleanup: PluginApi['cleanup']): void {
 								existingOnPress()
 								return
 							}
-							try {
-								ActionSheetActionCreators.openLazy(
-									Promise.resolve({ default: MutualGroupsOnlySheet }),
-									STANDALONE_SHEET_KEY,
-									{ user },
-								)
-							} catch {}
+							ActionSheetActionCreators.openLazy(
+								Promise.resolve({ default: MutualGroupsOnlySheet }),
+								STANDALONE_SHEET_KEY,
+								{ user },
+							)
 						}
 
 						const groupButton = (
@@ -271,7 +194,7 @@ export function patchProfileMutuals(cleanup: PluginApi['cleanup']): void {
 				patchedSeg = true
 
 				cleanup(
-					safeInstead(mod, 'useSegmentedControlState', function (args, orig) {
+					instead(mod, 'useSegmentedControlState', (args, orig) => {
 						const opts = args[0]
 						if (
 							!activeSheetUser?.id ||
@@ -279,12 +202,12 @@ export function patchProfileMutuals(cleanup: PluginApi['cleanup']): void {
 							!Array.isArray(opts.items) ||
 							opts.items.some(it => it?.id === MUTUAL_GROUP_DMS_TAB_ID)
 						) {
-							return Reflect.apply(orig, this, args)
+							return orig(...args)
 						}
 
 						const groups = getMutualGroupDMs(activeSheetUser.id)
 						if (groups.length === 0) {
-							return Reflect.apply(orig, this, args)
+							return orig(...args)
 						}
 
 						const nextItems: SegmentedItem[] = [
@@ -304,7 +227,7 @@ export function patchProfileMutuals(cleanup: PluginApi['cleanup']): void {
 								? nextItems.length - 1
 								: opts.defaultIndex,
 						}
-						return Reflect.apply(orig, this, [nextOpts])
+						return orig(nextOpts)
 					}),
 				)
 			},
@@ -323,7 +246,7 @@ export function patchProfileMutuals(cleanup: PluginApi['cleanup']): void {
 				patchedSheet = true
 
 				cleanup(
-					safeInstead(ns, 'default', function (args, orig) {
+					instead(ns, 'default', (args, orig) => {
 						const props = args[0]
 						const user = props?.user
 						const shouldSelectGroups =
@@ -340,7 +263,7 @@ export function patchProfileMutuals(cleanup: PluginApi['cleanup']): void {
 						addedGroupsTabInSheet = false
 
 						try {
-							const res = Reflect.apply(orig, this, args)
+							const res = orig(...args)
 							if (
 								addedGroupsTabInSheet &&
 								isValidElement<{ title?: string }>(res)

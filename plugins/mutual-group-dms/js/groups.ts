@@ -2,71 +2,30 @@ import { ActionSheetActionCreators } from '@valenced/discord/actions'
 import { Stores } from '@valenced/discord/flux'
 import { lookupModule } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
-import type { MutualGroupDM } from './types'
+import type {
+	ChannelSelectModule,
+	ChannelStoreLike,
+	MutualGroupDM,
+	NavigationModule,
+	RawRecipientLike,
+	RelationshipStoreLike,
+	UserStoreLike,
+} from './types'
 
 const GROUP_DM_TYPE = 3
-
-interface RawRecipientLike {
-	id?: string
-	username?: string
-	global_name?: string | null
-	globalName?: string | null
-}
-
-interface ChannelLike {
-	id?: string
-	type?: number
-	name?: string | null
-	icon?: string | null
-	recipients?: string[]
-	rawRecipients?: RawRecipientLike[]
-}
-
-interface ChannelStoreLike {
-	getSortedPrivateChannels?: () => ChannelLike[]
-}
-
-interface UserLike {
-	id?: string
-	username?: string
-	globalName?: string | null
-}
-
-interface UserStoreLike {
-	getCurrentUser?: () => UserLike | undefined
-	getUser?: (id: string) => UserLike | undefined
-}
-
-interface RelationshipStoreLike {
-	getNickname?: (id: string) => string | null | undefined
-}
-
-interface ChannelSelectModule {
-	selectPrivateChannel?: (channelId: string) => void
-}
-
-interface NavigationModule {
-	transitionTo?: (path: string) => void
-}
 
 function resolveUserDisplayName(
 	id: string,
 	rawMap: Map<string, RawRecipientLike>,
 ): string {
-	try {
-		const relStore = Stores.RelationshipStore as
-			| RelationshipStoreLike
-			| undefined
-		const nick = relStore?.getNickname?.(id)
-		if (nick) return nick
-	} catch {}
+	const relStore = Stores.RelationshipStore as unknown as RelationshipStoreLike
+	const nick = relStore.getNickname(id)
+	if (nick) return nick
 
-	try {
-		const userStore = Stores.UserStore as UserStoreLike | undefined
-		const user = userStore?.getUser?.(id)
-		if (user?.globalName) return user.globalName
-		if (user?.username) return user.username
-	} catch {}
+	const userStore = Stores.UserStore as unknown as UserStoreLike
+	const user = userStore.getUser(id)
+	if (user?.globalName) return user.globalName
+	if (user?.username) return user.username
 
 	const raw = rawMap.get(id)
 	if (raw?.globalName) return raw.globalName
@@ -76,12 +35,8 @@ function resolveUserDisplayName(
 }
 
 export function getCurrentUserId(): string | null {
-	try {
-		const userStore = Stores.UserStore as UserStoreLike | undefined
-		return userStore?.getCurrentUser?.()?.id ?? null
-	} catch {
-		return null
-	}
+	const userStore = Stores.UserStore as unknown as UserStoreLike
+	return userStore.getCurrentUser()?.id ?? null
 }
 
 export function getMutualGroupDMs(
@@ -91,14 +46,8 @@ export function getMutualGroupDMs(
 	const me = getCurrentUserId()
 	if (me && targetUserId === me) return []
 
-	let channels: ChannelLike[] = []
-	try {
-		const chStore = Stores.ChannelStore as ChannelStoreLike | undefined
-		channels = chStore?.getSortedPrivateChannels?.() ?? []
-	} catch {
-		return []
-	}
-
+	const chStore = Stores.ChannelStore as unknown as ChannelStoreLike
+	const channels = chStore.getSortedPrivateChannels()
 	const results: MutualGroupDM[] = []
 
 	for (const ch of channels) {
@@ -153,28 +102,18 @@ export function formatMutualGroupsLabel(count: number): string {
 }
 
 export function openGroupDM(channelId: string): void {
-	try {
-		ActionSheetActionCreators.hideAllActionSheets?.()
-	} catch {
-		try {
-			ActionSheetActionCreators.hideActionSheet?.()
-		} catch {}
-	}
+	ActionSheetActionCreators.hideAllActionSheets()
 
 	setTimeout(() => {
-		try {
-			const [mod] = lookupModule(
-				withProps<ChannelSelectModule>('selectPrivateChannel'),
-			)
-			if (typeof mod?.selectPrivateChannel === 'function') {
-				mod.selectPrivateChannel(channelId)
-				return
-			}
-		} catch {}
+		const [mod] = lookupModule(
+			withProps<ChannelSelectModule>('selectPrivateChannel'),
+		)
+		if (mod) {
+			mod.selectPrivateChannel(channelId)
+			return
+		}
 
-		try {
-			const [nav] = lookupModule(withProps<NavigationModule>('transitionTo'))
-			nav?.transitionTo?.(`/channels/@me/${channelId}`)
-		} catch {}
+		const [nav] = lookupModule(withProps<NavigationModule>('transitionTo'))
+		nav!.transitionTo(`/channels/@me/${channelId}`)
 	}, 60)
 }
