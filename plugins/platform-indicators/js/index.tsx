@@ -35,7 +35,7 @@ interface Props {
 	channelId?: string
 }
 
-type Component = (props: Props) => ReactNode
+type UserNameComponent = (props: Props) => ReactNode
 
 interface NodeProps {
 	children?: ReactNode
@@ -83,7 +83,7 @@ function addToName(
 
 type WithMemoizedName = FilterGenerator<
 	(name: string) => Filter<{
-		Result: { type: Component }
+		Result: { type: UserNameComponent }
 		Scopes: [typeof FilterScopes.Initialized]
 	}>
 >
@@ -104,9 +104,10 @@ export default plugin<{ jsonStorage: Settings }>({
 		cleanup(
 			getModules(
 				// UserProfilePrimaryInfo.tsx, which doesn't use its exported DisplayName
-				withProps<{ DisplayName: Component; default: Component }>(
-					'DisplayName',
-				),
+				withProps<{
+					DisplayName: UserNameComponent
+					default: UserNameComponent
+				}>('DisplayName'),
 				module => {
 					cleanup(
 						instead(module, 'default', function (args, original) {

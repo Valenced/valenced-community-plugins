@@ -4,7 +4,7 @@
 	"name": "Platform Indicators",
 	"description": "Shows which platforms someone is active on, in profiles, member lists and DMs.",
 	"author": "hawkff (https://github.com/hawkff \"GitHub\")",
-	"icon": "MobilePhoneIcon",
+	"icon": "LaptopPhoneIcon",
 	"version": "1.0.0",
 	"dependencies": {
 		"valenced.api": {
