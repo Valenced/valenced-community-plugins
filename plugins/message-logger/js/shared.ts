@@ -3,7 +3,7 @@ export interface Settings {
 	logEdits: boolean
 	ignoreSelf: boolean
 	ignoreBots: boolean
-	/** User IDs, separated by anything that isn't a digit */
+	/** User IDs separated by commas or whitespace */
 	ignoredUsers: string
 }
 
