@@ -8,7 +8,7 @@
 	"icon": "ChatDotsIcon",
 	"dependencies": {
 		"valenced.api": { "version": ">=1 <2" },
-		"discord": { "version": ">=352.2" }
+		"discord": { "version": ">=352.2 <=361.8" }
 	},
 	"dist": {
 		"script": "index.js"
