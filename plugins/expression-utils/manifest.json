@@ -6,7 +6,7 @@
 	"author": "zaveqo <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://zaveqo.zip \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
 	"contributors": ["Livie <755950362342457384>"],
 	"icon": "EmojiSmilingFaceWithHeartsIcon",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"

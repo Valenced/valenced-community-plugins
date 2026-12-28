@@ -7,6 +7,7 @@ import { instead } from '@valenced/patcher'
 import { lookupGeneratedIconComponent } from '@valenced/utils/discord'
 import { Pressable } from 'react-native'
 import { showToast } from '../utils/toasts'
+import { withDeveloperMode } from './developerMode'
 import { findReactNode } from './reactTree'
 import type { StickerNode } from '../types'
 import type { ElementLike } from './reactTree'
@@ -200,11 +201,13 @@ export function patchStickerDetailFavoriteStar(
 	const original = detail.type as StickerDetail
 	if (original !== originalStickerDetail) {
 		originalStickerDetail = original
-		wrappedStickerDetail = props => {
-			const result = original(props)
-			if (activeReportError) patchStickerFavoriteStar(result, activeReportError)
-			return result
-		}
+		wrappedStickerDetail = props =>
+			withDeveloperMode(() => {
+				const result = original(props)
+				if (activeReportError)
+					patchStickerFavoriteStar(result, activeReportError)
+				return result
+			})
 	}
 	detail.type = wrappedStickerDetail
 }

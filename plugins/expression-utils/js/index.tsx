@@ -1,4 +1,5 @@
 import { findExpressionModules, modules } from './common'
+import { installDeveloperModePatch } from './patches/developerMode'
 import { installEmojiSheetPatch } from './patches/emoji'
 import { installReactionPatch } from './patches/reactions'
 import { installStickerPatches } from './patches/stickers'
@@ -27,6 +28,7 @@ export default plugin({
 		)
 
 		const reportError = (error: unknown) => plugin.reportError(error)
+		installDeveloperModePatch(cleanup)
 		installEmojiSheetPatch(cleanup, reportError)
 		installStickerPatches(cleanup, reportError)
 		installReactionPatch(cleanup, reportError)

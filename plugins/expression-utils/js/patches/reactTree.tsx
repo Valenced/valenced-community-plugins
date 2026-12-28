@@ -1,5 +1,6 @@
 import { instead } from '@valenced/patcher'
 import { findInReactFiber } from '@valenced/utils/react'
+import { withDeveloperMode } from './developerMode'
 import type { ReactElement } from 'react'
 
 export interface ElementLike {
@@ -19,7 +20,12 @@ export function patchFunction(
 		parent as Record<string, (...args: any[]) => any>,
 		key,
 		function (args, original) {
-			return mutate(args, Reflect.apply(original, this, args))
+			// All patchFunction targets are expression sheets/components, so they
+			// may render as if Developer Mode were enabled.
+			return mutate(
+				args,
+				withDeveloperMode(() => Reflect.apply(original, this, args)),
+			)
 		},
 	)
 }
