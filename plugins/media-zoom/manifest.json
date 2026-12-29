@@ -4,6 +4,7 @@
 	"name": "Media Zoom",
 	"description": "Zoom in up to 100× in the media viewer.",
 	"author": "hawkff (https://github.com/hawkff \"GitHub\")",
+	"contributors": ["Livie <755950362342457384>"],
 	"icon": "MagnifyingGlassIcon",
 	"version": "1.0.0",
 	"dependencies": {
@@ -11,7 +12,7 @@
 			"version": ">=1 <2"
 		},
 		"discord": {
-			"version": ">=358.15"
+			"version": ">=358.15 <360.15"
 		}
 	},
 	"dist": {
