@@ -3,10 +3,10 @@
 	"id": "dev.nexza.read-all-notifications",
 	"name": "Read All Notifications",
 	"description": "Mark unread server channels as read with a button under your DMs in the server list.",
-	"author": "unalivin (https://github.com/unalivin \"GitHub\")",
+	"author": "Volanthe (https://github.com/volanthe \"GitHub\")",
 	"contributors": ["kemo (https://github.com/kem0x \"GitHub\")"],
 	"icon": "ChatCheckIcon",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"dependencies": {
 		"valenced.api": {
 			"version": ">=1 <2"
