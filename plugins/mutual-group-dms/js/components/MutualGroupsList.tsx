@@ -1,7 +1,7 @@
 import { getAssetIdByName } from '@valenced/assets'
 import { Tokens } from '@valenced/discord/common/tokens'
 import { Design } from '@valenced/discord/design'
-import { FlashList as Shopify } from '@valenced/externals/shopify'
+import { BottomSheet as Gorhom } from '@valenced/externals/gorhom'
 import { lookupModule } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { proxify } from '@valenced/utils/proxy'
@@ -13,6 +13,9 @@ const { Text } = Design
 
 const useStyles = proxify(() =>
 	Design.createStyles({
+		list: {
+			flex: 1,
+		},
 		listContent: {
 			paddingHorizontal: 16,
 			paddingTop: 8,
@@ -64,6 +67,7 @@ const useStyles = proxify(() =>
 
 export function MutualGroupsList({ groups }: { groups: MutualGroupDM[] }) {
 	const styles = useStyles()
+	const { BottomSheetFlatList } = Gorhom
 	const fallbackGlyphId =
 		getAssetIdByName('GroupIcon') ?? getAssetIdByName('ChatIcon')
 
@@ -78,14 +82,17 @@ export function MutualGroupsList({ groups }: { groups: MutualGroupDM[] }) {
 	}
 
 	return (
-		<Shopify.FlashList
+		<BottomSheetFlatList
 			data={groups}
-			keyExtractor={item => item.id}
-			maintainVisibleContentPosition={{ disabled: true }}
+			keyExtractor={(item: MutualGroupDM) => item.id}
+			style={styles.list}
 			contentContainerStyle={styles.listContent}
+			initialNumToRender={15}
+			maxToRenderPerBatch={15}
+			windowSize={5}
 			showsVerticalScrollIndicator={false}
 			ItemSeparatorComponent={() => <View style={styles.divider} />}
-			renderItem={({ item }) => (
+			renderItem={({ item }: { item: MutualGroupDM }) => (
 				<Pressable
 					accessibilityRole="button"
 					onPress={() => openGroupDM(item.id)}
