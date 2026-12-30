@@ -87,14 +87,19 @@ function logOf({ id, channel_id }: MessageRecord) {
 	return log
 }
 
-function shouldLog(record: MessageRecord, settings: Settings) {
+type LoggerSettings = Omit<Settings, 'ignoredUsers'> & {
+	ignoredUsers: Set<string>
+}
+
+function shouldLog(record: MessageRecord, settings: LoggerSettings) {
 	if (settings.ignoreBots && record.author.bot) return false
+	if (settings.ignoredUsers.has(record.author.id)) return false
 	return (
 		!settings.ignoreSelf || record.author.id !== AuthenticationStore().getId()
 	)
 }
 
-function keepDeleted(channelId: string, id: string, settings: Settings) {
+function keepDeleted(channelId: string, id: string, settings: LoggerSettings) {
 	const record = MessageStore().getMessage(channelId, id)
 	if (!record || bypassed.has(id)) return false
 	// Self deletes are dispatched again once the gateway confirms them
@@ -189,7 +194,7 @@ export function clearChannelLogs(channelId: string, guildId?: string) {
 	}
 }
 
-export function interceptMessages(settings: () => Settings) {
+export function interceptMessages(settings: () => LoggerSettings) {
 	return [
 		onFluxEventDispatched<DeletePayload>('MESSAGE_DELETE', payload => {
 			const { id, channelId, guildId } = payload

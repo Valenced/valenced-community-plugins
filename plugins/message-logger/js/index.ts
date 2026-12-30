@@ -14,13 +14,23 @@ import type { Settings } from './shared'
 export default plugin<{ jsonStorage: Settings }>({
 	jsonStorage: { load: true, default: DefaultSettings },
 	start({ cleanup, jsonStorage: storage, plugin }) {
-		const settings = (): Settings => ({
-			...DefaultSettings,
-			...(storage.cache as Partial<Settings> | undefined),
-		})
+		const readSettings = () => {
+			const { ignoredUsers, ...settings } = {
+				...DefaultSettings,
+				...(storage.cache as Partial<Settings> | undefined),
+			}
+			return {
+				...settings,
+				ignoredUsers: new Set(ignoredUsers.split(/[,\s]+/).filter(Boolean)),
+			}
+		}
+		let settings = readSettings()
 
 		cleanup(
-			...interceptMessages(settings),
+			storage.subscribe(() => {
+				settings = readSettings()
+			}),
+			...interceptMessages(() => settings),
 			() => {
 				resetLogs()
 				clearDimmed()

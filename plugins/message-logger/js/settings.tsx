@@ -7,7 +7,7 @@ import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
 import type { Settings } from './shared'
 
-const { Stack, TableRowGroup, TableSwitchRow } = Design
+const { Stack, TableRowGroup, TableSwitchRow, TextInput } = Design
 
 type Props = ComponentProps<PluginSettingsComponent<{ jsonStorage: Settings }>>
 
@@ -21,10 +21,11 @@ export default function SettingsComponent({
 	const logEdits = setting('logEdits')
 	const ignoreSelf = setting('ignoreSelf')
 	const ignoreBots = setting('ignoreBots')
+	const ignoredUsers = setting('ignoredUsers')
 
 	return (
 		<Page>
-			<ScrollView>
+			<ScrollView keyboardShouldPersistTaps="handled">
 				<Stack spacing={24}>
 					<TableRowGroup title="Log">
 						<TableSwitchRow
@@ -56,6 +57,12 @@ export default function SettingsComponent({
 							onValueChange={ignoreBots => storage.set({ ignoreBots })}
 						/>
 					</TableRowGroup>
+					<TextInput
+						label="Ignored user IDs"
+						placeholder="Separate IDs with spaces or commas"
+						defaultValue={ignoredUsers}
+						onChange={ignoredUsers => storage.set({ ignoredUsers })}
+					/>
 				</Stack>
 			</ScrollView>
 		</Page>
