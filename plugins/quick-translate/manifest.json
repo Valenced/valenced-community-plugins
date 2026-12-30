@@ -1,0 +1,18 @@
+{
+	"format": 1,
+	"id": "dariuss.quick-translate",
+	"name": "Quick Translate",
+	"description": "Translate messages and drafts with Google, Microsoft, DeepL or Groq AI.",
+	"author": "dariussbezy <908767091522420817> (https://github.com/dariussbezy \"GitHub\")",
+	"icon": "LanguageIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": { "version": "*" }
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
