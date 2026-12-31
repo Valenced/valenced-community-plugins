@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "com.valenced.nitro-profiles",
+  "name": "Nitro-Profiles",
+  "description": "Displays custom Discord profile banners from UserBG and custom avatars from UserPFP.",   
+"author": "btmc727 <554071670143451176>",
+"contributors": [
+  "knifecodez <1053918356375351386>"
+],
+  "icon" : "NitroWheelIcon", 
+  "version": "1.2.1",
+  "dependencies": {
+      "version": ">=1.0.0 <2"
+    },
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
