@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "fyrek1d.fake-profile-themes",
+	"name": "Fake Profile Themes",
+	"description": "Decode 3y3-encoded colours from a bio and use them as the profile theme. Includes a Vencord/YABDP4Nitro-compatible code generator.",
+	"author": "fyrek1d (https://github.com/fyrek1d \"GitHub\")",
+	"icon": "PaintPaletteIcon",
+	"version": "1.0.2",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1.0.0 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
