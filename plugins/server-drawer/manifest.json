@@ -1,0 +1,28 @@
+{
+	"format": 1,
+	"id": "dev.benjii.server-drawer",
+	"name": "Server Drawer",
+	"description": "A compact server dock with a searchable server and DM drawer, folders, and drag and drop.",
+	"author": "Benjii <463702169443368970>",
+	"icon": "ServersIcon",
+	"version": "1.0.13",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"dev.cocobo1.easy-experiments": {
+			"version": ">=1.1.1 <2",
+			"optional": true
+		},
+		"discord": {
+			"version": ">=358.15"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	},
+	"contributors": [
+		"Rosie <1356936317501571214>",
+		"kmmiio99o <879393496627306587>"
+	]
+}
