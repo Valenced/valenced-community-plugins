@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "dev.alexxishere.spotify-to-ytmusic",
+  "name": "Spotify to YouTube Music",
+  "author": "AlexxIsHere_",
+  "description": "Replaces the 'Play on Spotify' button with 'Play on YouTube Music' (with the YouTube Music icon) and natively opens the matching track directly in YouTube Music instead of Spotify, while keeping the 'Listening to Spotify' status unchanged.",
+  "version": "1.8.3",
+  "dependencies": {
+    "valenced.api": { "version": ">=1 <2" },
+    "discord": { "version": "*" }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
