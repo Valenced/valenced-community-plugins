@@ -1,0 +1,23 @@
+{
+	"format": 1,
+	"id": "notanomix.aoi-anime-girl",
+	"name": "Aoi Anime Girl",
+	"description": "Chill midnight coastal anime girl theme with deep navy surfaces, moonlight blue accents, and a twilight ocean background.",
+	"author": "Not Anomix <1385124172757467166> (https://github.com/notanomix \"GitHub\")",
+	"icon": "PaintPaletteIcon",
+	"version": "1.0.0",
+	"dependencies": {
+		"valenced.api": {
+			"version": "1.0.0"
+		},
+		"discord": {
+			"version": "1.0.0"
+		},
+		"valenced.api.themes": {
+			"version": "1.0.0"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
